@@ -1,5 +1,4 @@
-package edu.manipal.cse.lor.common;//package edu.manipal.cse.lor.LoRService.common;
-//
+//package edu.manipal.cse.lor.common;
 //import org.springframework.mail.javamail.JavaMailSender;
 //import org.springframework.mail.javamail.MimeMessageHelper;
 //import org.springframework.stereotype.Service;
