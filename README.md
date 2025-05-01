@@ -3,8 +3,8 @@
 A microservices-based system for managing alumni data and generating Letters of Recommendation, built with Spring Boot and PostgreSQL, and orchestrated via Docker Compose.
 
 ## Project Structure
-- **alumni-service:** Handles alumni and university data (Java Spring Boot, port 8081)
-- **lor-service:** Handles LoR requests and document uploads (Java Spring Boot, port 8082)
+- **alumni-service:** Handles alumni and university data (Java Spring Boot, port 8082)
+- **lor-service:** Handles LoR requests and document uploads (Java Spring Boot, port 8083)
 - **postgres:** PostgreSQL database (port 5432)
 
 ---
@@ -19,7 +19,7 @@ A microservices-based system for managing alumni data and generating Letters of 
 
 1. **Clone the repository:**
    ```sh
-   git clone <your-repo-url>
+   git clone https://github.com/adam-azman/lor-backend.git
    cd lor-backend
    ```
 2. **Start all services (including the database):**
