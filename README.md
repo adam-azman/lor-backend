@@ -30,8 +30,8 @@ A microservices-based system for managing alumni data and generating Letters of 
    - The first build may take a few minutes.
 
 3. **Access the APIs:**
-   - Alumni Service: [http://localhost:8081/swagger-ui.html](http://localhost:8081/swagger-ui.html)
-   - LoR Service: [http://localhost:8082/swagger-ui.html](http://localhost:8082/swagger-ui.html)
+   - Alumni Service: [http://localhost:8082/swagger-ui.html](http://localhost:8081/swagger-ui.html)
+   - LoR Service: [http://localhost:8083/swagger-ui.html](http://localhost:8082/swagger-ui.html)
    - Database: `localhost:5432` (DB: `lor_db`, User: `lor_user`, Pass: `lor_pass`)
 
 ---
@@ -41,9 +41,6 @@ A microservices-based system for managing alumni data and generating Letters of 
 - **How is the database run?**
   - The PostgreSQL database is started automatically via Docker Compose. No manual setup is required.
   - Connection details are set in `docker-compose.yml` and the Spring Boot services connect automatically.
-- **Where are the database scripts?**
-  - If you need to initialize tables or seed data, place `.sql` scripts in the `alumni-service/src/main/resources` or `lor-service/src/main/resources` directories as `schema.sql` or `data.sql`. Spring Boot will auto-run these on startup.
-  - By default, the services use JPA/Hibernate to auto-create tables based on Java entities. If you want custom scripts, add them as described above.
 
 ---
 
@@ -77,8 +74,6 @@ docker-compose down
 ### How is the database run?
 - The PostgreSQL database is managed by Docker Compose and runs in its own container. You do not need to install or configure PostgreSQL manually.
 
-### Where are the SQL scripts?
-- By default, tables are created automatically by JPA/Hibernate. If you need custom SQL scripts, add them as `schema.sql` or `data.sql` in the `src/main/resources` directory of either service.
 
 ### How do I connect to the database manually?
 - Use any PostgreSQL client and connect to `localhost:5432` with the credentials above.
@@ -86,12 +81,15 @@ docker-compose down
 ### How do I reset the database?
 - Run `docker-compose down -v` to remove all containers and volumes (this will delete all data!).
 
----
+[//]: # (---)
 
-## License
-MIT (or your license here)
+[//]: # ()
+[//]: # (## License)
 
----
+[//]: # (MIT )
+
+[//]: # ()
+[//]: # (---)
 
 ## Data Persistence
 - Your PostgreSQL data is stored in a Docker volume (`postgres_data`). It will not be lost when you stop/restart containers.
