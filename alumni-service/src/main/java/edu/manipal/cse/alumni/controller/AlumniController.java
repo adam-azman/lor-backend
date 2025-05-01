@@ -2,6 +2,10 @@ package edu.manipal.cse.alumni.controller;
 
 import edu.manipal.cse.alumni.dto.*;
 import edu.manipal.cse.alumni.service.AlumniService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +18,7 @@ import java.util.Collections;
 @RestController
 @RequestMapping("/api/v1/alumni")
 @Validated
+@Tag(name = "Alumni", description = "Endpoints for alumni search and update operations")
 public class AlumniController {
 
     private final AlumniService alumniService;
@@ -22,8 +27,13 @@ public class AlumniController {
         this.alumniService = alumniService;
     }
 
-    @GetMapping("/alumni-search")
-    public ResponseEntity<?> searchAlumni(@Valid @RequestBody AlumniRequestDto requestDto) {
+    @Operation(summary = "Search alumni by registration ID and date of birth", description = "Returns alumni details if registration ID and date of birth match.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Alumni found"),
+    @ApiResponse(responseCode = "404", description = "No records found")
+})
+@GetMapping("/alumni-search")
+public ResponseEntity<?> searchAlumni(@Valid @RequestBody AlumniRequestDto requestDto) {
         try {
             AlumniResponseDto responseDto = alumniService.findAlumniByRegistrationIdAndDateOfBirth(requestDto);
             return ResponseEntity.ok(new ApiResponseDto(200, "Fetched Alumni Information successfully", responseDto));
@@ -33,8 +43,13 @@ public class AlumniController {
             );
         }
     }
-    @PutMapping("/alumni-update")
-    public ResponseEntity<?> updateAlumni(@Valid @RequestBody AlumniUpdateRequestDto requestDto){
+    @Operation(summary = "Update alumni details", description = "Updates alumni information by registration ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Alumni updated successfully"),
+    @ApiResponse(responseCode = "404", description = "No records found")
+})
+@PutMapping("/alumni-update")
+public ResponseEntity<?> updateAlumni(@Valid @RequestBody AlumniUpdateRequestDto requestDto){
         try{
             UpdateResponseDto responseDto = alumniService.updateAlumniDetails(requestDto);
             return ResponseEntity.ok(new ApiResponseDto(200,"Updated Alumni Information successfull",responseDto));

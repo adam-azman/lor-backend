@@ -13,21 +13,36 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/v1/alumni")
 @Validated
+@Tag(name = "University", description = "Endpoints for managing alumni university/program requests")
 public class UniversityController {
     public final UniversityService universityService;
     public UniversityController(UniversityService universityService){
         this.universityService=universityService;
     }
-    @PostMapping("submit-uni-req")
-    public ResponseEntity<?> sumbitUniRequest(@Valid @RequestBody UniRequestDto requestDto){
+    @Operation(summary = "Submit university request", description = "Submits a university/program request for an alumni.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Added university request successfully")
+})
+@PostMapping("submit-uni-req")
+public ResponseEntity<?> sumbitUniRequest(@Valid @RequestBody UniRequestDto requestDto){
         UniResponseDto response=universityService.sumbitUniversity(requestDto);
         return ResponseEntity.ok(new ApiResponseDto(200,"Added university request successfully",response));
     }
-    @GetMapping("fetch-uni-req")
-    public ResponseEntity<?> fetchUniRequests(@RequestParam(required = false) String registrationId) {
+    @Operation(summary = "Fetch university requests", description = "Fetches university/program requests for an alumni by registration ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Fetched university requests successfully"),
+    @ApiResponse(responseCode = "400", description = "Registration ID is required")
+})
+@GetMapping("fetch-uni-req")
+public ResponseEntity<?> fetchUniRequests(@RequestParam(required = false) String registrationId) {
         if (registrationId == null || registrationId.trim().isEmpty()){
             Map<String, String> errorDetails = Map.of("registrationId", "This field is required");
             return ResponseEntity.badRequest().body(
@@ -38,8 +53,13 @@ public class UniversityController {
         return ResponseEntity.ok(new ApiResponseDto(200, "Fetched university requests successfully", response));
     };
 
-    @DeleteMapping("delete-uni/{id}")
-    public ResponseEntity<?> deleteUniversity(@PathVariable Long id){
+    @Operation(summary = "Delete university request", description = "Deletes a university/program request by its ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Deleted university successfully"),
+    @ApiResponse(responseCode = "404", description = "University not found or error occurred")
+})
+@DeleteMapping("delete-uni/{id}")
+public ResponseEntity<?> deleteUniversity(@PathVariable Long id){
         try{
             UniResponseDto deleteUni=universityService.deleteUniversity(id);
             return ResponseEntity.ok(new ApiResponseDto(200,"Deleted university successfully",deleteUni));

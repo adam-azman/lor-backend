@@ -13,9 +13,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/v1/lor/")
 @Validated
+@Tag(name = "LoR Request", description = "Endpoints for managing LoR requests")
 public class LorRequestController {
 
     public final LorRequestService lorRequestService;
@@ -24,21 +30,34 @@ public class LorRequestController {
         this.lorRequestService=lorRequestService;
     }
 
-    @PostMapping("submit-lor-request")
-    public ResponseEntity<?> submitRequest(@Valid @RequestBody LorRequestDto lorRequestDto){
+    @Operation(summary = "Submit LoR request", description = "Submits a new Letter of Recommendation (LoR) request.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Added LoR request successfully")
+})
+@PostMapping("submit-lor-request")
+public ResponseEntity<?> submitRequest(@Valid @RequestBody LorRequestDto lorRequestDto){
             LorResponseDto responseDto = lorRequestService.submitLorRequest(lorRequestDto);
             return ResponseEntity.ok(new ApiResponseDto(200,"Added LoR request successfully",responseDto));
 
     }
 
-    @GetMapping("fetch-lor-req")
-    public ResponseEntity<?> fetchLorRequests(@Valid @RequestBody FetchLorRequestDto requestDto){
+    @Operation(summary = "Fetch LoR requests", description = "Fetches LoR requests for an alumni with pagination.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Fetched LoR requests list successfully")
+})
+@GetMapping("fetch-lor-req")
+public ResponseEntity<?> fetchLorRequests(@Valid @RequestBody FetchLorRequestDto requestDto){
             FetchLorResponseDto fetchResponse=lorRequestService.fetchLorRequest(requestDto,1,10);
             return ResponseEntity.ok(new ApiFetchResponseDto(200,"Fetched LoR requests list successfully",fetchResponse.getData(),fetchResponse.getPagination()));
 
     }
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<?> deleteLorRequest(@PathVariable int id){
+    @Operation(summary = "Delete LoR request", description = "Deletes a LoR request by its ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Deleted LoR request successfully"),
+    @ApiResponse(responseCode = "404", description = "LoR request not found")
+})
+@DeleteMapping("delete/{id}")
+public ResponseEntity<?> deleteLorRequest(@PathVariable int id){
         LorResponseDto responseDto=lorRequestService.deleteLorRequest(id);
         if (responseDto==null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -47,7 +66,13 @@ public class LorRequestController {
         }
         return ResponseEntity.ok(new ApiResponseDto(200, "Deleted LoR request successfully", responseDto));
     }
-    @PutMapping("update-status")
+    @Operation(summary = "Update LoR request status", description = "Updates the status of a LoR request (Accepted/Rejected). Only accessible by faculty.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Updated LoR request status successfully"),
+    @ApiResponse(responseCode = "400", description = "Invalid status value"),
+    @ApiResponse(responseCode = "404", description = "LoR request not found")
+})
+@PutMapping("update-status")
     public ResponseEntity<?> updateLorStatus(@Valid @RequestBody LorStatusUpdateDto statusDto) {
         try {
             LorResponseDto updated = lorRequestService.updateRequestStatus(statusDto.getRequestId(), statusDto.getStatus());

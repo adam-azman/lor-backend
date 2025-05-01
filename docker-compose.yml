@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: lor_postgres
+    environment:
+      POSTGRES_DB: lor_db
+      POSTGRES_USER: lor_user
+      POSTGRES_PASSWORD: lor_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  alumni-service:
+    build: ./alumni-service
+    container_name: alumni_service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lor_db
+      SPRING_DATASOURCE_USERNAME: lor_user
+      SPRING_DATASOURCE_PASSWORD: lor_pass
+    ports:
+      - "8082:8080"
+    depends_on:
+      - postgres
+    restart: always
+
+  lor-service:
+    build: ./lor-service
+    container_name: lor_service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lor_db
+      SPRING_DATASOURCE_USERNAME: lor_user
+      SPRING_DATASOURCE_PASSWORD: lor_pass
+    ports:
+      - "8083:8081"
+    depends_on:
+      - postgres
+    restart: always
+
+volumes:
+  postgres_data:

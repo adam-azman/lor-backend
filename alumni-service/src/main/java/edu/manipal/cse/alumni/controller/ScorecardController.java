@@ -17,15 +17,27 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/v1/alumni")
 @Validated
+@Tag(name = "Scorecard", description = "Endpoints for managing alumni scorecards")
 public class ScorecardController {
     @Autowired
     private ScorecardService scorecardService;
 
-    @PostMapping(value="/submit-scorecard", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute FileDto fileDto, BindingResult result){
+    @Operation(summary = "Submit a scorecard", description = "Uploads a scorecard document for an alumni.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Scorecard uploaded successfully"),
+    @ApiResponse(responseCode = "400", description = "Validation error"),
+    @ApiResponse(responseCode = "500", description = "Document upload failed")
+})
+@PostMapping(value="/submit-scorecard", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute FileDto fileDto, BindingResult result){
         if (result.hasErrors()){
             return ResponseEntity.badRequest().body(
                     new ErrorResponseDto(400,"An Error has occurred",result.getAllErrors())
@@ -43,13 +55,22 @@ public class ScorecardController {
 
 
     }
-    @GetMapping("scorecards/{id}")
-    public  ResponseEntity<?> getAllScorecards(@PathVariable String id){
+    @Operation(summary = "Get all scorecards", description = "Fetches all scorecards for a given alumni registration ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Scorecards retrieved successfully")
+})
+@GetMapping("scorecards/{id}")
+public  ResponseEntity<?> getAllScorecards(@PathVariable String id){
         List<ScorecardResponseDto> scorecards=scorecardService.getAllScorecard(id);
         return ResponseEntity.ok(new ApiResponseDto(200, "Scorecards retrieved successfully", scorecards));
     }
-    @DeleteMapping("scorecard/{id}")
-    public ResponseEntity<?> deleteScorecard(@PathVariable Long id){
+    @Operation(summary = "Delete a scorecard", description = "Deletes a scorecard by its ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Scorecard deleted successfully"),
+    @ApiResponse(responseCode = "404", description = "Scorecard not found")
+})
+@DeleteMapping("scorecard/{id}")
+public ResponseEntity<?> deleteScorecard(@PathVariable Long id){
         try{
             ScorecardResponseDto deleted=scorecardService.deleteScorecard(id);
             return ResponseEntity.ok(new ApiResponseDto(200, "Scorecard deleted successfully", deleted));

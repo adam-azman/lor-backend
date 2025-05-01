@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Pattern;
 @AllArgsConstructor
 @Builder
 public class AlumniRequestDto {
-
     @NotBlank(message="Registration ID is required")
     private String registrationId;
 

@@ -7,9 +7,8 @@ import lombok.*;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name="UNIVERSITY")
 @Builder
-
+@Table(name="UNIVERSITY")
 public class University {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,6 +22,4 @@ public class University {
 
     @Column(name="program_name")
     private String programName;
-
-
 }

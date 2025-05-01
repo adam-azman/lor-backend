@@ -11,9 +11,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class UniRequestDto {
     @NotBlank(message = "registrationId is required")
-    public String registrationId;
+    private String registrationId;
     @NotBlank(message = "universityId is required ")
-    public String universityId;
+    private String universityId;
     @NotBlank(message="programName is required")
-    public String programName;
+    private String programName;
 }

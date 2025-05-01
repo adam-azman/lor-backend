@@ -15,5 +15,4 @@ public class AlumniResponseDto {
     private String mobileNumber;
     private String status;
     private String isEmployed;
-
 }

@@ -9,18 +9,32 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/v1/alumni/employment")
+@Tag(name = "Employment Details", description = "Endpoints for managing alumni employment details")
 public class EmploymentDetailsController {
     @Autowired
     private EmploymentDetailService employmentDetailService;
-    @PostMapping("/update")
-    public ResponseEntity<?> updateEmploymentDetails(@Valid @RequestBody EmploymentDetailDto detailDto){
+    @Operation(summary = "Update employment details", description = "Updates employment details for an alumni.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Employment details updated successfully")
+})
+@PostMapping("/update")
+public ResponseEntity<?> updateEmploymentDetails(@Valid @RequestBody EmploymentDetailDto detailDto){
         EmploymentDetailDto employmentDetailDto=employmentDetailService.updateEmploymentDetail(detailDto);
         return ResponseEntity.ok(new ApiResponseDto(200, "Employment Details updated successfully", employmentDetailDto));
     }
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getEmploymentDetails(@PathVariable String id){
+    @Operation(summary = "Get employment details", description = "Fetches employment details for an alumni by registration ID.")
+@ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Employment details retrieved successfully")
+})
+@GetMapping("/{id}")
+public ResponseEntity<?> getEmploymentDetails(@PathVariable String id){
         EmploymentDetailDto detailDto=employmentDetailService.getEmploymentDetail(id);
         if (detailDto==null){
             return ResponseEntity.ok(new ApiResponseDto(200, "No employment details found", null));
