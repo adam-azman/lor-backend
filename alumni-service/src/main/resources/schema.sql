@@ -10,12 +10,11 @@ CREATE TABLE IF NOT EXISTS alumni_schema.alumni (
     learner_mail_address VARCHAR(150),
     personal_mail VARCHAR(150),
     mobile_number VARCHAR(20),
-    status VARCHAR(50),
-    is_employed VARCHAR(10)
+    status VARCHAR(50)
 );
 
 -- EMPLOYMENT_DETAIL table
-CREATE TABLE IF NOT EXISTS alumni_schema.employment_detail (
+CREATE TABLE IF NOT EXISTS alumni_schema.alumni_employment (
     id SERIAL PRIMARY KEY,
     registration_id VARCHAR(20) UNIQUE NOT NULL,
     employment_status VARCHAR(100),
@@ -29,7 +28,7 @@ CREATE TABLE IF NOT EXISTS alumni_schema.employment_detail (
 );
 
 -- SCORECARD table
-CREATE TABLE IF NOT EXISTS alumni_schema.scorecard (
+CREATE TABLE IF NOT EXISTS alumni_schema.alumni_scorecard (
     id SERIAL PRIMARY KEY,
     registration_id VARCHAR(20) NOT NULL,
     title VARCHAR(100),
@@ -40,11 +39,11 @@ CREATE TABLE IF NOT EXISTS alumni_schema.scorecard (
 );
 
 -- UNIVERSITY table
-CREATE TABLE IF NOT EXISTS alumni_schema.university (
+CREATE TABLE IF NOT EXISTS alumni_schema.alumni_university (
     id SERIAL PRIMARY KEY,
     registration_id VARCHAR(20) NOT NULL,
     university_id VARCHAR(50),
-    program_name VARCHAR(150),
+    program_name VARCHAR(500),
     CONSTRAINT fk_university_alumni FOREIGN KEY (registration_id)
         REFERENCES alumni_schema.alumni(registration_id)
         ON DELETE CASCADE
