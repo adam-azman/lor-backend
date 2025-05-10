@@ -1,4 +1,4 @@
-package edu.manipal.cse.lor.config;
+package edu.manipal.cse.alumni.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

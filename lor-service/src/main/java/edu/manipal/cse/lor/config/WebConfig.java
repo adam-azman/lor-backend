@@ -1,4 +1,4 @@
-package edu.manipal.mit.cse.lor.LoRService.config;
+package edu.manipal.cse.lor.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,7 +14,7 @@ public class WebConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**") // Allow CORS for all endpoints under /api
-                        .allowedOrigins("http://localhost:3000") // Allow requests from React frontend
+                        .allowedOriginPatterns("*")  // Allow requests from React frontend
                         .allowedMethods("GET", "POST", "PUT", "DELETE") // Specify allowed HTTP methods
                         .allowedHeaders("*") // Allow all headers
                         .allowCredentials(true); // Allow cookies if needed
