@@ -20,11 +20,14 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lor_db
       SPRING_DATASOURCE_USERNAME: lor_user
       SPRING_DATASOURCE_PASSWORD: lor_pass
+      FILE_UPLOAD_BASE_PATH: /scorecards
     ports:
       - "8082:8080"
     depends_on:
       - postgres
     restart: always
+    volumes:
+      - ./scorecards:/scorecards
 
   lor-service:
     build: ./lor-service
@@ -39,18 +42,7 @@ services:
       - postgres
     restart: always
 
-#  auth-service:
-#    build: ./auth-service
-#    container_name: auth_service
-#    environment:
-#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lor_db
-#      SPRING_DATASOURCE_USERNAME: lor_user
-#      SPRING_DATASOURCE_PASSWORD: lor_pass
-#    ports:
-#      - "8084:8085"
-#    depends_on:
-#      - postgres
-#    restart: always
+
 
 volumes:
   postgres_data:
