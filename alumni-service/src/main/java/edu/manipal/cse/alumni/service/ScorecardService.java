@@ -5,7 +5,7 @@ import edu.manipal.cse.alumni.dto.ScorecardResponseDTO;
 import java.util.List;
 
 public interface ScorecardService {
-    ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) throws Exception;
+    ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto);
     List<ScorecardResponseDTO> getAllScorecard(String Id);
     ScorecardResponseDTO deleteScorecard(Long id);
 }

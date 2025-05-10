@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.apache.commons.io.FilenameUtils;
 import java.io.File;
+import edu.manipal.cse.alumni.exception.FileStorageException;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -30,13 +32,17 @@ public class ScorecardServiceImpl implements ScorecardService {
     private String basePath;
 
     @Override
-    public ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) throws Exception{
+    public ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) {
         String datePath = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
         String uploadDir=basePath+ File.separator+datePath;
-        Files.createDirectories(Path.of(uploadDir));
+        try{
+        Files.createDirectories(Path.of(uploadDir));}
+        catch (IOException e){
+            throw new FileStorageException("Failed to create upload directory: " + uploadDir, e);
+        }
         File uploadDirFile=new File(uploadDir);
         if(!uploadDirFile.canWrite()){
-            throw new IOException("No Write permission for directory"+uploadDir);
+            throw new FileStorageException("No Write permission for directory " + uploadDir);
         }
         String Id= scorecardDto.getRegistrationId();
         int count=scorecardRepository.countByRegistrationId(Id);
@@ -45,7 +51,12 @@ public class ScorecardServiceImpl implements ScorecardService {
         MultipartFile file= scorecardDto.getFile();
         String fileName=String.format("%s-%04d%s", Id, ++count, getFileExtension(file));
         String filePath =uploadDir+File.separator +fileName;
-        file.transferTo(new File(filePath));
+
+        try{
+        file.transferTo(new File(filePath));}
+        catch (IOException e){
+            throw new FileStorageException("Failed to save uploaded file: " + filePath, e);
+        }
         Scorecard scorecard=Scorecard.builder()
                 .title(title)
                 .scorecardType(scorecardDto.getScorecardType())
@@ -86,10 +97,10 @@ public class ScorecardServiceImpl implements ScorecardService {
         if(file.exists()){
             boolean isDeleted = file.delete();
             if (!isDeleted) {
-                throw new RuntimeException("Failed to delete the file from storage.");
+                throw new FileStorageException("Failed to delete the file from storage.");
             }
         }else {
-            throw new RuntimeException("File not found in the storage: " + filePath);
+            throw new FileStorageException("File not found in the storage: " + filePath);
         }
         scorecardRepository.deleteById(id);
 

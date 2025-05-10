@@ -43,12 +43,12 @@ public ResponseEntity<?> submitUniRequest(@Valid @RequestBody UniversityRequestD
 })
 @GetMapping("/fetch/{registrationId}")
 public ResponseEntity<?> fetchUniRequests(@PathVariable String registrationId) {
-        if (registrationId == null || registrationId.trim().isEmpty()){
-            Map<String, String> errorDetails = Map.of("registrationId", "This field is required");
-            return ResponseEntity.badRequest().body(
-                    new ErrorResponseDTO(400,"Registration ID is required",errorDetails)
-            );
-        }
+//        if (registrationId == null || registrationId.trim().isEmpty()){
+//            Map<String, String> errorDetails = Map.of("registrationId", "This field is required");
+//            return ResponseEntity.badRequest().body(
+//                    new ErrorResponseDTO(400,"Registration ID is required",errorDetails)
+//            );
+//        }
         List<UniversityResponseDTO> response = universityService.getUniversitiesByRegistrationId(registrationId);
         return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched university requests successfully", response));
     };
@@ -60,16 +60,16 @@ public ResponseEntity<?> fetchUniRequests(@PathVariable String registrationId) {
 })
 @DeleteMapping("/delete/{id}")
 public ResponseEntity<?> deleteUniversity(@PathVariable Long id){
-        try{
-            UniversityResponseDTO deleteUni=universityService.deleteUniversity(id);
-            return ResponseEntity.ok(new ApiResponseDTO(200,"Deleted university successfully",deleteUni));
-        }
+//        try{
+        UniversityResponseDTO deleteUni=universityService.deleteUniversity(id);
+        return ResponseEntity.ok(new ApiResponseDTO(200,"Deleted university successfully",deleteUni));
 
-        catch (RuntimeException e) {
-            return ResponseEntity.status(404).body(new ErrorResponseDTO(404,"oops... something went wrong",e.getMessage()));
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body(new ErrorResponseDTO(500, "Internal Server Error", e.getMessage()));
-        }
+
+//        catch (RuntimeException e) {
+//            return ResponseEntity.status(404).body(new ErrorResponseDTO(404,"oops... something went wrong",e.getMessage()));
+//        } catch (Exception e) {
+//            return ResponseEntity.status(500).body(new ErrorResponseDTO(500, "Internal Server Error", e.getMessage()));
+//        }
     }
 
 }

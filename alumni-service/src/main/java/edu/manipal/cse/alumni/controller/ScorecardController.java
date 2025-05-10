@@ -38,20 +38,20 @@ public class ScorecardController {
 })
 @PostMapping(value="/submit", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute ScorecardDTO scorecardDto, BindingResult result){
-        if (result.hasErrors()){
-            return ResponseEntity.badRequest().body(
-                    new ErrorResponseDTO(400,"An Error has occurred",result.getAllErrors())
-            );
-        }
-        try{
+//        if (result.hasErrors()){
+//            return ResponseEntity.badRequest().body(
+//                    new ErrorResponseDTO(400,"An Error has occurred",result.getAllErrors())
+//            );
+//        }
+//        try{
             ScorecardResponseDTO responseDto=scorecardService.uploadScorecard(scorecardDto);
             return ResponseEntity.ok(new ApiResponseDTO(200, "Scorecard uploaded Successfully", responseDto));
-        }
-        catch (Exception e){
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    new ErrorResponseDTO(500, "Document upload failed", e.getMessage())
-            );
-        }
+//        }
+//        catch (Exception e){
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+//                    new ErrorResponseDTO(500, "Document upload failed", e.getMessage())
+//            );
+//        }
 
 
     }
@@ -71,13 +71,13 @@ public  ResponseEntity<?> getAllScorecards(@PathVariable String reg_id){
 })
 @DeleteMapping("/delete/{id}")
 public ResponseEntity<?> deleteScorecard(@PathVariable Long id){
-        try{
+//        try{
             ScorecardResponseDTO deleted=scorecardService.deleteScorecard(id);
             return ResponseEntity.ok(new ApiResponseDTO(200, "Scorecard deleted successfully", deleted));
 
-        }catch (Exception e){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                    new ErrorResponseDTO(404, "Scorecard not found", e.getMessage()));
-        }
+//        }catch (Exception e){
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+//                    new ErrorResponseDTO(404, "Scorecard not found", e.getMessage()));
+//        }
     }
 }
