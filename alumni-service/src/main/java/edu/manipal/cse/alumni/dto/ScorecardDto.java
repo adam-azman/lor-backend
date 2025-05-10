@@ -18,6 +18,8 @@ public class FileDto {
     private String registrationId;
     @NotBlank(message = "Title is required")
     private String title;
+
+    private String scorecardType;
     @NotNull(message = "File absent")
     private MultipartFile file;
 }
