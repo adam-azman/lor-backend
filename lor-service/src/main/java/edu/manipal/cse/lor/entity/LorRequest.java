@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @Table(name="lor_request")
 public class LorRequest {
     @Id
-    private int requestId;
+    private String requestId;
 
     @Column(name="registration_id")
     private String registrationId;
@@ -22,6 +22,15 @@ public class LorRequest {
 
     @Column(name="status")
     private String status;
+
+    @Column(name = "draft_lor", columnDefinition = "TEXT")
+    private String draftLor;
+
+    @Column(name = "rejection_remarks", columnDefinition = "TEXT")
+    private String rejectionRemarks;
+
+    @Column(name = "final_lor", columnDefinition = "TEXT")
+    private String finalLor;
 
     @Column(name="request_date")
     private LocalDate requestDate;

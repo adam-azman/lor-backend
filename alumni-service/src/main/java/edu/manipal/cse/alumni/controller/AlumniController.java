@@ -27,12 +27,24 @@ public class AlumniController {
         this.alumniService = alumniService;
     }
 
+    @GetMapping("/alumni-detail/{id}")
+    public ResponseEntity<?> getAlumniDetail(@PathVariable String id) {
+        try {
+            AlumniResponseDto responseDto = alumniService.GetAlumniByRegistrationId(id);
+            return ResponseEntity.ok(new ApiResponseDto(200, "Fetched Alumni Information successfully", responseDto));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                    new ErrorResponseDto(404, "No records found", Collections.singletonList(e.getMessage()))
+            );
+        }
+    }
+
     @Operation(summary = "Search alumni by registration ID and date of birth", description = "Returns alumni details if registration ID and date of birth match.")
 @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Alumni found"),
     @ApiResponse(responseCode = "404", description = "No records found")
 })
-@GetMapping("/alumni-search")
+@PostMapping("/alumni-search")
 public ResponseEntity<?> searchAlumni(@Valid @RequestBody AlumniRequestDto requestDto) {
         try {
             AlumniResponseDto responseDto = alumniService.findAlumniByRegistrationIdAndDateOfBirth(requestDto);
@@ -43,6 +55,7 @@ public ResponseEntity<?> searchAlumni(@Valid @RequestBody AlumniRequestDto reque
             );
         }
     }
+
     @Operation(summary = "Update alumni details", description = "Updates alumni information by registration ID.")
 @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Alumni updated successfully"),
@@ -58,5 +71,14 @@ public ResponseEntity<?> updateAlumni(@Valid @RequestBody AlumniUpdateRequestDto
                     new ErrorResponseDto(404,"no records found",Collections.singletonList(e.getMessage()))
             );
         }
+    }
+
+    @GetMapping("/full-detail/{id}")
+    public ResponseEntity<?> fetchFullDetail(@PathVariable String id) {
+        FullAlumniDetailDto detail = alumniService.fetchFullDetail(id);
+        if (detail == null || detail.getAlumni() == null) {
+            return ResponseEntity.ok(new ApiResponseDto(200, "No full alumni details found", null));
+        }
+        return ResponseEntity.ok(new ApiResponseDto(200, "Full alumni details retrieved successfully", detail));
     }
 }

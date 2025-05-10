@@ -12,4 +12,6 @@ public class LorRequestDto {
     private String registrationId;
     @NotBlank(message="facultyId is required and must be in valid format")
     private String facultyId;
+
+    private String draftLor;
 }

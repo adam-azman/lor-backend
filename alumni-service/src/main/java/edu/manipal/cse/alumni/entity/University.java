@@ -3,6 +3,8 @@ package edu.manipal.cse.alumni.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -22,4 +24,6 @@ public class University {
 
     @Column(name="program_name")
     private String programName;
+    @Column(name="request_date")
+    private LocalDate requestDate;
 }

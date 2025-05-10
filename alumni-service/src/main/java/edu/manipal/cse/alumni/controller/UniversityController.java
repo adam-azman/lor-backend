@@ -19,7 +19,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/v1/alumni")
+@RequestMapping("/api/v1/alumni/university")
 @Validated
 @Tag(name = "University", description = "Endpoints for managing alumni university/program requests")
 public class UniversityController {
@@ -31,7 +31,7 @@ public class UniversityController {
 @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Added university request successfully")
 })
-@PostMapping("submit-uni-req")
+@PostMapping("/submit")
 public ResponseEntity<?> sumbitUniRequest(@Valid @RequestBody UniRequestDto requestDto){
         UniResponseDto response=universityService.sumbitUniversity(requestDto);
         return ResponseEntity.ok(new ApiResponseDto(200,"Added university request successfully",response));
@@ -41,8 +41,8 @@ public ResponseEntity<?> sumbitUniRequest(@Valid @RequestBody UniRequestDto requ
     @ApiResponse(responseCode = "200", description = "Fetched university requests successfully"),
     @ApiResponse(responseCode = "400", description = "Registration ID is required")
 })
-@GetMapping("fetch-uni-req")
-public ResponseEntity<?> fetchUniRequests(@RequestParam(required = false) String registrationId) {
+@GetMapping("/fetch/{registrationId}")
+public ResponseEntity<?> fetchUniRequests(@PathVariable String registrationId) {
         if (registrationId == null || registrationId.trim().isEmpty()){
             Map<String, String> errorDetails = Map.of("registrationId", "This field is required");
             return ResponseEntity.badRequest().body(
@@ -58,7 +58,7 @@ public ResponseEntity<?> fetchUniRequests(@RequestParam(required = false) String
     @ApiResponse(responseCode = "200", description = "Deleted university successfully"),
     @ApiResponse(responseCode = "404", description = "University not found or error occurred")
 })
-@DeleteMapping("delete-uni/{id}")
+@DeleteMapping("/delete/{id}")
 public ResponseEntity<?> deleteUniversity(@PathVariable Long id){
         try{
             UniResponseDto deleteUni=universityService.deleteUniversity(id);

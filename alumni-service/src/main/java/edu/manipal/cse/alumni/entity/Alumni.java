@@ -38,6 +38,6 @@ public class Alumni {
     @Column(name = "status")
     private String status;
 
-    @Column(name = "is_employed")
-    private String isEmployed;
+//    @Column(name = "is_employed")
+//    private String isEmployed;
 }

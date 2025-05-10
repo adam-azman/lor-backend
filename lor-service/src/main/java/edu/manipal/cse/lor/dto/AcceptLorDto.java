@@ -1,4 +1,15 @@
 package edu.manipal.cse.lor.dto;
+import lombok.*;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class AcceptLorDto {
+    private String requestId;
+    private String finalLor;
 }

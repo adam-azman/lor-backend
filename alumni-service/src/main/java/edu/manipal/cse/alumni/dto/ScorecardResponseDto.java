@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -14,5 +16,7 @@ public class ScorecardResponseDto {
     private Long id;
     private String registrationId;
     private String title;
+    private String scorecardType;
     private String filePath;
+    private LocalDate requestDate;
 }

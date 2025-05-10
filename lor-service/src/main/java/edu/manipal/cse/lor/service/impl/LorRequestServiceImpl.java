@@ -23,47 +23,65 @@ public class LorRequestServiceImpl implements LorRequestService {
     @Override
     public LorResponseDto submitLorRequest(LorRequestDto requestDto){
 
-        int id=getNextRequestId();
+        String id=getNextRequestId(requestDto.getRegistrationId());
         LorRequest lorRequest = LorRequest.builder()
                 .requestId(id)
                 .registrationId(requestDto.getRegistrationId())
                 .facultyId(requestDto.getFacultyId())
+                .draftLor(requestDto.getDraftLor())
                 .requestDate(LocalDate.now())
-                .status("Pending").build();
+                .status("Assigned").build();
         lorRequestRepository.save(lorRequest);
         return LorResponseDto.builder()
                 .requestId(lorRequest.getRequestId())
                 .registrationId(lorRequest.getRegistrationId())
                 .status(lorRequest.getStatus())
                 .facultyId(lorRequest.getFacultyId())
+                .draftLor(lorRequest.getDraftLor())
                 .requestDate(lorRequest.getRequestDate())
                 .build();
     }
     @Override
-    public FetchLorResponseDto fetchLorRequest(FetchLorRequestDto requestDto,int page,int size){
-        Page<LorRequest> lorRequestsPage=lorRequestRepository.findByRegistrationId(requestDto.getRegistrationId(), PageRequest.of(page,size));
+    public List<LorResponseDto> fetchLorRequest(String id) {
+        List<LorRequest> lorRequests = lorRequestRepository.findByRegistrationId(id);
 
-        List<LorResponseDto> lorRequests=lorRequestsPage.getContent().stream()
-                .map(lor->LorResponseDto.builder()
+        return lorRequests.stream()
+                .map(lor -> LorResponseDto.builder()
                         .requestId(lor.getRequestId())
                         .registrationId(lor.getRegistrationId())
                         .status(lor.getStatus())
                         .facultyId(lor.getFacultyId())
+                        .draftLor(lor.getDraftLor())
                         .requestDate(lor.getRequestDate())
-                        .build()).collect(Collectors.toList());
-        PaginationDto paginationDto= PaginationDto.builder()
-                .total(lorRequestsPage.getTotalElements())
-                .per_page(size)
-                .current_page(page+1)
-                .total(lorRequestsPage.getTotalPages()).build();
-
-        return FetchLorResponseDto.builder()
-                .data(lorRequests)
-                .pagination(paginationDto).build();
+                        .build())
+                .collect(Collectors.toList());
     }
 
+//    @Override
+//    public FetchLorResponseDto fetchLorRequest(FetchLorRequestDto requestDto,int page,int size){
+//        Optional<LorRequest> lorRequestsPage=lorRequestRepository.findByRegistrationId(requestDto.getRegistrationId()/*, PageRequest.of(page,size)*/);
+//
+//        List<LorResponseDto> lorRequests=lorRequestsPage.getContent().stream()
+//                .map(lor->LorResponseDto.builder()
+//                        .requestId(lor.getRequestId())
+//                        .registrationId(lor.getRegistrationId())
+//                        .status(lor.getStatus())
+//                        .facultyId(lor.getFacultyId())
+//                        .requestDate(lor.getRequestDate())
+//                        .build()).collect(Collectors.toList());
+//        PaginationDto paginationDto= PaginationDto.builder()
+//                .total(lorRequestsPage.getTotalElements())
+//                .per_page(size)
+//                .current_page(page+1)
+//                .total(lorRequestsPage.getTotalPages()).build();
+//
+//        return FetchLorResponseDto.builder()
+//                .data(lorRequests)
+//                .pagination(paginationDto).build();
+//    }
+
     @Override
-    public LorResponseDto deleteLorRequest(int id) {
+    public LorResponseDto deleteLorRequest(String id) {
         Optional<LorRequest> lorRequestOptional= lorRequestRepository.findById(id);
         if(lorRequestOptional.isEmpty()){
             return null;
@@ -81,7 +99,7 @@ public class LorRequestServiceImpl implements LorRequestService {
     }
 
     @Override
-    public LorResponseDto updateRequestStatus(int requestID, String status) {
+    public LorResponseDto updateRequestStatus(String requestID, String status) {
         Optional<LorRequest> optionalLor=lorRequestRepository.findById(requestID);
         if(optionalLor.isEmpty()){
             return null;
@@ -100,9 +118,120 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .requestDate(lorRequest.getRequestDate())
                 .build();
     }
-
-    private int getNextRequestId(){
-        Optional<LorRequest> last=lorRequestRepository.findTopByOrderByRequestIdDesc();
-        return last.map(lor->lor.getRequestId()+1).orElse(1001);
+    @Override
+    public List<LorResponseDto> getRequestsByFaculty(String facultyId) {
+        List<LorRequest> requests = lorRequestRepository.findByFacultyId(facultyId);
+        return requests.stream().map(lor -> LorResponseDto.builder()
+                .requestId(lor.getRequestId())
+                .registrationId(lor.getRegistrationId())
+                .status(lor.getStatus())
+                .facultyId(lor.getFacultyId())
+                .requestDate(lor.getRequestDate())
+//                .draftLor(lor.getDraftLor())
+//                .rejectionRemarks(lor.getRejectionRemarks())
+//                .finalLor(lor.getFinalLor())
+                .build()).collect(Collectors.toList());
     }
+    @Override
+    public List<LorResponseDto> getAllRequests() {
+        List<LorRequest> requests = lorRequestRepository.findAll();
+        return requests.stream().map(lor -> LorResponseDto.builder()
+                .requestId(lor.getRequestId())
+                .registrationId(lor.getRegistrationId())
+                .status(lor.getStatus())
+                .facultyId(lor.getFacultyId())
+                .requestDate(lor.getRequestDate())
+//                .draftLor(lor.getDraftLor())
+//                .rejectionRemarks(lor.getRejectionRemarks())
+//                .finalLor(lor.getFinalLor())
+                .build()).collect(Collectors.toList());
+    }
+    @Override
+    public LorResponseDto fetchLorRequestByRequestId(String id) {
+        LorRequest lor = lorRequestRepository.findByRequestId(id);
+        if (lor == null) {
+            return null;
+        }
+
+        return LorResponseDto.builder()
+                        .requestId(lor.getRequestId())
+                        .registrationId(lor.getRegistrationId())
+                        .status(lor.getStatus())
+                        .facultyId(lor.getFacultyId())
+                        .finalLor(lor.getFinalLor())
+                        .draftLor(lor.getDraftLor())
+                        .rejectionRemarks(lor.getRejectionRemarks())
+                        .requestDate(lor.getRequestDate())
+                        .build();
+    }
+
+    @Override
+    public LorResponseDto acceptLor(AcceptLorDto dto) {
+        Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
+        if (optional.isEmpty()) return null;
+
+        LorRequest lor = optional.get();
+        lor.setFinalLor(dto.getFinalLor());
+        lor.setStatus("Accepted");
+        lorRequestRepository.save(lor);
+
+        return LorResponseDto.builder()
+                .requestId(lor.getRequestId())
+                .registrationId(lor.getRegistrationId())
+                .facultyId(lor.getFacultyId())
+                .finalLor(lor.getFinalLor())
+                .status(lor.getStatus())
+                .draftLor(lor.getDraftLor())
+                .requestDate(lor.getRequestDate())
+                .build();
+    }
+
+    @Override
+    public LorResponseDto rejectLor(RejectLorDto dto) {
+        Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
+        if (optional.isEmpty()) return null;
+
+        LorRequest lor = optional.get();
+        lor.setRejectionRemarks(dto.getRejectionRemarks());
+        lor.setStatus("Rejected");
+        lorRequestRepository.save(lor);
+
+        return LorResponseDto.builder()
+                .requestId(lor.getRequestId())
+                .registrationId(lor.getRegistrationId())
+                .facultyId(lor.getFacultyId())
+                .rejectionRemarks(lor.getRejectionRemarks())
+                .status(lor.getStatus())
+                .draftLor(lor.getDraftLor())
+                .requestDate(lor.getRequestDate())
+                .build();
+    }
+
+
+
+    //    private int getNextRequestId(){
+//        Optional<LorRequest> last=lorRequestRepository.findTopByOrderByRequestIdDesc();
+//        return last.map(lor->lor.getRequestId()+1).orElse(1001);
+//    }
+    private String getNextRequestId(String registrationId) {
+        Optional<LorRequest> lastRequest = lorRequestRepository.findTopByRegistrationIdOrderByRequestIdDesc(registrationId);
+
+        int nextCount = 1;
+
+        if (lastRequest.isPresent()) {
+            String lastId = lastRequest.get().getRequestId();
+            String[] parts = lastId.split("-");
+
+            if (parts.length == 3) {
+                try {
+                    nextCount = Integer.parseInt(parts[2]) + 1;
+                } catch (NumberFormatException e) {
+                    nextCount = 1;
+                }
+            }
+        }
+
+        return String.format("LOR-%s-%03d", registrationId, nextCount);  // e.g., LOR-202012345-005
+    }
+
 }

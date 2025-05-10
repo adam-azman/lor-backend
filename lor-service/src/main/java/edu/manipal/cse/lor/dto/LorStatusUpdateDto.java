@@ -1,5 +1,6 @@
 package edu.manipal.cse.lor.dto;
 
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -8,7 +9,7 @@ import lombok.Data;
 public class LorStatusUpdateDto {
     @NotNull(message = "Request ID is required")
     private Integer requestId;
-
-    @NotBlank(message = "Status is required")
+    private String rejectionRemarks;
+    private String finalLor;
     private String status;
 }

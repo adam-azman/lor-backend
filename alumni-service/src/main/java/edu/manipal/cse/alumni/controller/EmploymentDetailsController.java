@@ -33,7 +33,7 @@ public ResponseEntity<?> updateEmploymentDetails(@Valid @RequestBody EmploymentD
 @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Employment details retrieved successfully")
 })
-@GetMapping("/{id}")
+@GetMapping("/detail/{id}")
 public ResponseEntity<?> getEmploymentDetails(@PathVariable String id){
         EmploymentDetailDto detailDto=employmentDetailService.getEmploymentDetail(id);
         if (detailDto==null){

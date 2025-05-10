@@ -3,6 +3,8 @@ package edu.manipal.cse.alumni.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -12,4 +14,5 @@ public class UniResponseDto {
     private String registrationId;
     private String universityId;
     private String programName;
+    private LocalDate requestDate;
 }

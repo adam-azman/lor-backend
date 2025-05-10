@@ -12,14 +12,23 @@ public class OpenAPIConfig {
     @Bean
     public OpenAPI lorOpenAPI() {
         return new OpenAPI()
-                .info(new Info()
-                        .title("LoR Generation API")
-                        .description("API documentation for the Letter of Recommendation (LoR) Generation System.")
-                        .version("1.0.0")
-                        .contact(new Contact()
-                                .name("Adam")
-                                .email("example@example.com")
-                        )
-                );
+            .addSecurityItem(new io.swagger.v3.oas.models.security.SecurityRequirement().addList("bearerAuth"))
+            .components(new io.swagger.v3.oas.models.Components()
+                .addSecuritySchemes("bearerAuth",
+                    new io.swagger.v3.oas.models.security.SecurityScheme()
+                        .type(io.swagger.v3.oas.models.security.SecurityScheme.Type.HTTP)
+                        .scheme("bearer")
+                        .bearerFormat("JWT")
+                )
+            )
+            .info(new Info()
+                .title("Alumni-service API")
+                .description("API documentation for the Letter of Recommendation (LoR) Generation System.")
+                .version("1.0.0")
+                .contact(new Contact()
+                    .name("Adam")
+                    .email("example@example.com")
+                )
+            );
     }
 }

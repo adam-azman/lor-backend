@@ -2,6 +2,8 @@ package edu.manipal.cse.alumni.dto;
 
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

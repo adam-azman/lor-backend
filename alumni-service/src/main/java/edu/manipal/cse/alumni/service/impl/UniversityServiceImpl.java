@@ -9,6 +9,7 @@ import edu.manipal.cse.alumni.service.UniversityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,6 +22,7 @@ public class UniversityServiceImpl implements UniversityService {
         University university=  University.builder()
                 .universityId(requestDto.getUniversityId())
                 .registrationId(requestDto.getRegistrationId())
+                .requestDate(LocalDate.now())
                 .programName(requestDto.getProgramName()).build();
         universityRepository.save(university);
 
@@ -28,6 +30,7 @@ public class UniversityServiceImpl implements UniversityService {
                 .id(university.getId())
                 .programName(university.getProgramName())
                 .universityId(university.getUniversityId())
+                .requestDate(university.getRequestDate())
                 .registrationId(university.getRegistrationId()).build();
     }
 
@@ -39,6 +42,7 @@ public class UniversityServiceImpl implements UniversityService {
                 .id(university.getId())
                 .registrationId(university.getRegistrationId())
                 .programName(university.getProgramName())
+                .requestDate(university.getRequestDate())
                 .universityId(university.getUniversityId()).build()).collect(Collectors.toList());
     }
 
@@ -51,6 +55,7 @@ public class UniversityServiceImpl implements UniversityService {
                 .id(university.getId())
                 .programName(university.getProgramName())
                 .universityId(university.getUniversityId())
+                .requestDate(university.getRequestDate())
                 .registrationId(university.getRegistrationId())
                 .build();
     }

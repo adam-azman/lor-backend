@@ -14,5 +14,5 @@ public class AlumniResponseDto {
     private String personalMail;
     private String mobileNumber;
     private String status;
-    private String isEmployed;
+//    private String isEmployed;
 }
