@@ -1,6 +1,6 @@
 package edu.manipal.cse.alumni.service.impl;
 
-import edu.manipal.cse.alumni.dto.EmploymentDetailDto;
+import edu.manipal.cse.alumni.dto.EmploymentDetailDTO;
 import edu.manipal.cse.alumni.entity.EmploymentDetail;
 import edu.manipal.cse.alumni.repository.EmploymentDetailsRepository;
 import edu.manipal.cse.alumni.service.EmploymentDetailService;
@@ -14,13 +14,13 @@ public class EmploymentDetailServiceImpl implements EmploymentDetailService {
     @Autowired
     private EmploymentDetailsRepository employmentDetailsRepository;
     @Override
-    public EmploymentDetailDto getEmploymentDetail(String id) {
+    public EmploymentDetailDTO getEmploymentDetail(String id) {
         Optional<EmploymentDetail> employmentDetailOptional=employmentDetailsRepository.findByRegistrationId(id);
         if (employmentDetailOptional.isEmpty()){
             return null;
         }
         EmploymentDetail employmentDetail=employmentDetailOptional.get();
-        return EmploymentDetailDto.builder()
+        return EmploymentDetailDTO.builder()
                 .employmentStatus(employmentDetail.getEmploymentStatus())
                 .workDetails(employmentDetail.getWorkDetails())
                 .companyName(employmentDetail.getCompanyName())
@@ -31,7 +31,7 @@ public class EmploymentDetailServiceImpl implements EmploymentDetailService {
     }
 
     @Override
-    public EmploymentDetailDto updateEmploymentDetail(EmploymentDetailDto dto) {
+    public EmploymentDetailDTO updateEmploymentDetail(EmploymentDetailDTO dto) {
         Optional<EmploymentDetail> employmentDetailOptional=employmentDetailsRepository.findByRegistrationId(dto.getRegistrationId());
         EmploymentDetail employmentDetail=employmentDetailOptional.orElseGet(EmploymentDetail::new);
         employmentDetail.setRegistrationId(dto.getRegistrationId());
@@ -51,7 +51,7 @@ public class EmploymentDetailServiceImpl implements EmploymentDetailService {
         }
         employmentDetail=employmentDetailsRepository.save(employmentDetail);
 
-        return EmploymentDetailDto.builder()
+        return EmploymentDetailDTO.builder()
                 .employmentStatus(employmentDetail.getEmploymentStatus())
                 .workDetails(employmentDetail.getWorkDetails())
                 .companyName(employmentDetail.getCompanyName())

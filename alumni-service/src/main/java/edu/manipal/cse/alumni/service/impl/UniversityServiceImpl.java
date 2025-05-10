@@ -1,8 +1,7 @@
 package edu.manipal.cse.alumni.service.impl;
 
-import edu.manipal.cse.alumni.dto.ApiResponseDto;
-import edu.manipal.cse.alumni.dto.UniRequestDto;
-import edu.manipal.cse.alumni.dto.UniResponseDto;
+import edu.manipal.cse.alumni.dto.UniversityRequestDTO;
+import edu.manipal.cse.alumni.dto.UniversityResponseDTO;
 import edu.manipal.cse.alumni.entity.University;
 import edu.manipal.cse.alumni.repository.UniversityRepository;
 import edu.manipal.cse.alumni.service.UniversityService;
@@ -18,7 +17,7 @@ import java.util.stream.Collectors;
 public class UniversityServiceImpl implements UniversityService {
     private final UniversityRepository universityRepository;
     @Override
-    public UniResponseDto sumbitUniversity(UniRequestDto requestDto) {
+    public UniversityResponseDTO sumbitUniversity(UniversityRequestDTO requestDto) {
         University university=  University.builder()
                 .universityId(requestDto.getUniversityId())
                 .registrationId(requestDto.getRegistrationId())
@@ -26,7 +25,7 @@ public class UniversityServiceImpl implements UniversityService {
                 .programName(requestDto.getProgramName()).build();
         universityRepository.save(university);
 
-        return UniResponseDto.builder()
+        return UniversityResponseDTO.builder()
                 .id(university.getId())
                 .programName(university.getProgramName())
                 .universityId(university.getUniversityId())
@@ -35,10 +34,10 @@ public class UniversityServiceImpl implements UniversityService {
     }
 
     @Override
-    public List<UniResponseDto> getUniversitiesByRegistrationId(String id) {
+    public List<UniversityResponseDTO> getUniversitiesByRegistrationId(String id) {
         List<University> universities=universityRepository.findByRegistrationId(id);
 
-        return universities.stream().map(university -> UniResponseDto.builder()
+        return universities.stream().map(university -> UniversityResponseDTO.builder()
                 .id(university.getId())
                 .registrationId(university.getRegistrationId())
                 .programName(university.getProgramName())
@@ -47,11 +46,11 @@ public class UniversityServiceImpl implements UniversityService {
     }
 
     @Override
-    public UniResponseDto deleteUniversity(Long id) {
+    public UniversityResponseDTO deleteUniversity(Long id) {
         University university=universityRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("University Not found with the given Id"));
         universityRepository.delete(university);
-        return UniResponseDto.builder()
+        return UniversityResponseDTO.builder()
                 .id(university.getId())
                 .programName(university.getProgramName())
                 .universityId(university.getUniversityId())

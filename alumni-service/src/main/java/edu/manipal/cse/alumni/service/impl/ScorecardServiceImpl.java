@@ -1,7 +1,7 @@
 package edu.manipal.cse.alumni.service.impl;
 
-import edu.manipal.cse.alumni.dto.ScorecardDto;
-import edu.manipal.cse.alumni.dto.ScorecardResponseDto;
+import edu.manipal.cse.alumni.dto.ScorecardDTO;
+import edu.manipal.cse.alumni.dto.ScorecardResponseDTO;
 import edu.manipal.cse.alumni.entity.Scorecard;
 import edu.manipal.cse.alumni.exception.ResourceNotFoundException;
 import edu.manipal.cse.alumni.repository.ScorecardRepository;
@@ -30,7 +30,7 @@ public class ScorecardServiceImpl implements ScorecardService {
     private String basePath;
 
     @Override
-    public ScorecardResponseDto uploadScorecard(ScorecardDto scorecardDto) throws Exception{
+    public ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) throws Exception{
         String datePath = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
         String uploadDir=basePath+ File.separator+datePath;
         Files.createDirectories(Path.of(uploadDir));
@@ -41,9 +41,9 @@ public class ScorecardServiceImpl implements ScorecardService {
         String Id= scorecardDto.getRegistrationId();
         int count=scorecardRepository.countByRegistrationId(Id);
         String title= scorecardDto.getTitle();
-        title=title.replaceAll("[^a-zA-Z0-9.-]", "_");
+//        title=title.replaceAll("[^a-zA-Z0-9.-]", "_");
         MultipartFile file= scorecardDto.getFile();
-        String fileName=String.format("%s-%s-%04d%s", Id, title, ++count, getFileExtension(file));
+        String fileName=String.format("%s-%04d%s", Id, ++count, getFileExtension(file));
         String filePath =uploadDir+File.separator +fileName;
         file.transferTo(new File(filePath));
         Scorecard scorecard=Scorecard.builder()
@@ -54,7 +54,7 @@ public class ScorecardServiceImpl implements ScorecardService {
                 .requestDate(LocalDate.now())
                 .build();
         scorecardRepository.save(scorecard);
-        return ScorecardResponseDto.builder()
+        return ScorecardResponseDTO.builder()
                 .id(scorecard.getId())
                 .filePath(scorecard.getFilePath())
                 .title(scorecard.getTitle())
@@ -64,10 +64,10 @@ public class ScorecardServiceImpl implements ScorecardService {
     }
 
     @Override
-    public List<ScorecardResponseDto> getAllScorecard(String Id) {
+    public List<ScorecardResponseDTO> getAllScorecard(String Id) {
         List<Scorecard> scorecards=scorecardRepository.findByRegistrationId(Id);
         return scorecards.stream()
-                .map(scorecard -> ScorecardResponseDto.builder()
+                .map(scorecard -> ScorecardResponseDTO.builder()
                         .id(scorecard.getId())
                         .registrationId(scorecard.getRegistrationId())
                         .title(scorecard.getTitle())
@@ -78,7 +78,7 @@ public class ScorecardServiceImpl implements ScorecardService {
     }
 
     @Override
-    public ScorecardResponseDto deleteScorecard(Long id) {
+    public ScorecardResponseDTO deleteScorecard(Long id) {
         Scorecard scorecard=scorecardRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Scorecard not found"));
         String filePath=scorecard.getFilePath();
@@ -93,7 +93,7 @@ public class ScorecardServiceImpl implements ScorecardService {
         }
         scorecardRepository.deleteById(id);
 
-        return ScorecardResponseDto.builder()
+        return ScorecardResponseDTO.builder()
                 .id(scorecard.getId())
                 .title(scorecard.getTitle())
                 .registrationId(scorecard.getRegistrationId())

@@ -1,18 +1,18 @@
 package edu.manipal.cse.alumni.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.time.LocalDate;
 
 @Data
-@Builder
-@AllArgsConstructor
 @NoArgsConstructor
-public class UniResponseDto {
+@AllArgsConstructor
+@Builder
+public class ScorecardResponseDTO {
     private Long id;
     private String registrationId;
-    private String universityId;
-    private String programName;
+    private String title;
+    private String scorecardType;
+    private String filePath;
     private LocalDate requestDate;
 }

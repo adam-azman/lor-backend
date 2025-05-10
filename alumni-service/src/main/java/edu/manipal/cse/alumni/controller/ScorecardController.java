@@ -1,10 +1,10 @@
 package edu.manipal.cse.alumni.controller;
 
 
-import edu.manipal.cse.alumni.dto.ApiResponseDto;
-import edu.manipal.cse.alumni.dto.ErrorResponseDto;
-import edu.manipal.cse.alumni.dto.ScorecardDto;
-import edu.manipal.cse.alumni.dto.ScorecardResponseDto;
+import edu.manipal.cse.alumni.dto.ApiResponseDTO;
+import edu.manipal.cse.alumni.dto.ErrorResponseDTO;
+import edu.manipal.cse.alumni.dto.ScorecardDTO;
+import edu.manipal.cse.alumni.dto.ScorecardResponseDTO;
 import edu.manipal.cse.alumni.service.ScorecardService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,19 +37,19 @@ public class ScorecardController {
     @ApiResponse(responseCode = "500", description = "Document upload failed")
 })
 @PostMapping(value="/submit", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute ScorecardDto scorecardDto, BindingResult result){
+public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute ScorecardDTO scorecardDto, BindingResult result){
         if (result.hasErrors()){
             return ResponseEntity.badRequest().body(
-                    new ErrorResponseDto(400,"An Error has occurred",result.getAllErrors())
+                    new ErrorResponseDTO(400,"An Error has occurred",result.getAllErrors())
             );
         }
         try{
-            ScorecardResponseDto responseDto=scorecardService.uploadScorecard(scorecardDto);
-            return ResponseEntity.ok(new ApiResponseDto(200, "Scorecard uploaded Successfully", responseDto));
+            ScorecardResponseDTO responseDto=scorecardService.uploadScorecard(scorecardDto);
+            return ResponseEntity.ok(new ApiResponseDTO(200, "Scorecard uploaded Successfully", responseDto));
         }
         catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    new ErrorResponseDto(500, "Document upload failed", e.getMessage())
+                    new ErrorResponseDTO(500, "Document upload failed", e.getMessage())
             );
         }
 
@@ -61,8 +61,8 @@ public ResponseEntity<?> submitScorecard(@Valid @ModelAttribute ScorecardDto sco
 })
 @GetMapping("/fetch/{reg_id}")
 public  ResponseEntity<?> getAllScorecards(@PathVariable String reg_id){
-        List<ScorecardResponseDto> scorecards=scorecardService.getAllScorecard(reg_id);
-        return ResponseEntity.ok(new ApiResponseDto(200, "Scorecards retrieved successfully", scorecards));
+        List<ScorecardResponseDTO> scorecards=scorecardService.getAllScorecard(reg_id);
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Scorecards retrieved successfully", scorecards));
     }
     @Operation(summary = "Delete a scorecard", description = "Deletes a scorecard by its ID.")
 @ApiResponses(value = {
@@ -72,12 +72,12 @@ public  ResponseEntity<?> getAllScorecards(@PathVariable String reg_id){
 @DeleteMapping("/delete/{id}")
 public ResponseEntity<?> deleteScorecard(@PathVariable Long id){
         try{
-            ScorecardResponseDto deleted=scorecardService.deleteScorecard(id);
-            return ResponseEntity.ok(new ApiResponseDto(200, "Scorecard deleted successfully", deleted));
+            ScorecardResponseDTO deleted=scorecardService.deleteScorecard(id);
+            return ResponseEntity.ok(new ApiResponseDTO(200, "Scorecard deleted successfully", deleted));
 
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                    new ErrorResponseDto(404, "Scorecard not found", e.getMessage()));
+                    new ErrorResponseDTO(404, "Scorecard not found", e.getMessage()));
         }
     }
 }

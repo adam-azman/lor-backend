@@ -8,7 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class EmploymentDetailDto {
+public class EmploymentDetailDTO {
     @NotNull(message="RegistrationId is required")
     private String registrationId;
     @NotBlank(message="Employment status is required")

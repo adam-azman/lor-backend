@@ -1,9 +1,9 @@
 package edu.manipal.cse.alumni.controller;
 
-import edu.manipal.cse.alumni.dto.ApiResponseDto;
-import edu.manipal.cse.alumni.dto.ErrorResponseDto;
-import edu.manipal.cse.alumni.dto.UniRequestDto;
-import edu.manipal.cse.alumni.dto.UniResponseDto;
+import edu.manipal.cse.alumni.dto.ApiResponseDTO;
+import edu.manipal.cse.alumni.dto.ErrorResponseDTO;
+import edu.manipal.cse.alumni.dto.UniversityRequestDTO;
+import edu.manipal.cse.alumni.dto.UniversityResponseDTO;
 import edu.manipal.cse.alumni.service.UniversityService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -32,9 +32,9 @@ public class UniversityController {
     @ApiResponse(responseCode = "200", description = "Added university request successfully")
 })
 @PostMapping("/submit")
-public ResponseEntity<?> sumbitUniRequest(@Valid @RequestBody UniRequestDto requestDto){
-        UniResponseDto response=universityService.sumbitUniversity(requestDto);
-        return ResponseEntity.ok(new ApiResponseDto(200,"Added university request successfully",response));
+public ResponseEntity<?> submitUniRequest(@Valid @RequestBody UniversityRequestDTO requestDto){
+        UniversityResponseDTO response=universityService.sumbitUniversity(requestDto);
+        return ResponseEntity.ok(new ApiResponseDTO(200,"Added university request successfully",response));
     }
     @Operation(summary = "Fetch university requests", description = "Fetches university/program requests for an alumni by registration ID.")
 @ApiResponses(value = {
@@ -46,11 +46,11 @@ public ResponseEntity<?> fetchUniRequests(@PathVariable String registrationId) {
         if (registrationId == null || registrationId.trim().isEmpty()){
             Map<String, String> errorDetails = Map.of("registrationId", "This field is required");
             return ResponseEntity.badRequest().body(
-                    new ErrorResponseDto(400,"Registration ID is required",errorDetails)
+                    new ErrorResponseDTO(400,"Registration ID is required",errorDetails)
             );
         }
-        List<UniResponseDto> response = universityService.getUniversitiesByRegistrationId(registrationId);
-        return ResponseEntity.ok(new ApiResponseDto(200, "Fetched university requests successfully", response));
+        List<UniversityResponseDTO> response = universityService.getUniversitiesByRegistrationId(registrationId);
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched university requests successfully", response));
     };
 
     @Operation(summary = "Delete university request", description = "Deletes a university/program request by its ID.")
@@ -61,14 +61,14 @@ public ResponseEntity<?> fetchUniRequests(@PathVariable String registrationId) {
 @DeleteMapping("/delete/{id}")
 public ResponseEntity<?> deleteUniversity(@PathVariable Long id){
         try{
-            UniResponseDto deleteUni=universityService.deleteUniversity(id);
-            return ResponseEntity.ok(new ApiResponseDto(200,"Deleted university successfully",deleteUni));
+            UniversityResponseDTO deleteUni=universityService.deleteUniversity(id);
+            return ResponseEntity.ok(new ApiResponseDTO(200,"Deleted university successfully",deleteUni));
         }
 
         catch (RuntimeException e) {
-            return ResponseEntity.status(404).body(new ErrorResponseDto(404,"oops... something went wrong",e.getMessage()));
+            return ResponseEntity.status(404).body(new ErrorResponseDTO(404,"oops... something went wrong",e.getMessage()));
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(new ErrorResponseDto(500, "Internal Server Error", e.getMessage()));
+            return ResponseEntity.status(500).body(new ErrorResponseDTO(500, "Internal Server Error", e.getMessage()));
         }
     }
 

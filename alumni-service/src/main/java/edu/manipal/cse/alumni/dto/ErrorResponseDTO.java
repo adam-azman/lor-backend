@@ -13,7 +13,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ErrorResponseDto {
+public class ErrorResponseDTO {
     private boolean success;
     private int status;
     private String message;
@@ -21,7 +21,7 @@ public class ErrorResponseDto {
     private Object errors;
     private Instant timestamp;
 
-    public ErrorResponseDto(int status, String message, Object errors) {
+    public ErrorResponseDTO(int status, String message, Object errors) {
         this.success = false;
         this.status = status;
         this.message = message;

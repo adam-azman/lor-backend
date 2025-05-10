@@ -36,7 +36,7 @@ public class AlumniServiceImpl implements AlumniService {
     }
 
     @Override
-    public AlumniResponseDto findAlumniByRegistrationIdAndDateOfBirth(AlumniRequestDto requestDto) {
+    public AlumniResponseDTO findAlumniByRegistrationIdAndDateOfBirth(AlumniRequestDTO requestDto) {
 
 
         LocalDate dob;
@@ -56,7 +56,7 @@ public class AlumniServiceImpl implements AlumniService {
 
         Alumni alumni = alumniOptional.orElseThrow(() -> new ResourceNotFoundException("No records found"));
 
-        return AlumniResponseDto.builder()
+        return AlumniResponseDTO.builder()
                 .registrationId(alumni.getRegistrationId())
                 .dateOfBirth(alumni.getDateOfBirth().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
                 .firstName(alumni.getFirstName())
@@ -70,13 +70,13 @@ public class AlumniServiceImpl implements AlumniService {
     }
 
     @Override
-    public AlumniResponseDto GetAlumniByRegistrationId(String id) {
+    public AlumniResponseDTO GetAlumniByRegistrationId(String id) {
         Optional<Alumni> alumniOptional = alumniRepository.findByRegistrationId(id);
 
 
         Alumni alumni = alumniOptional.orElseThrow(() -> new ResourceNotFoundException("No records found"));
 
-        return AlumniResponseDto.builder()
+        return AlumniResponseDTO.builder()
                 .registrationId(alumni.getRegistrationId())
                 .dateOfBirth(alumni.getDateOfBirth().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
                 .firstName(alumni.getFirstName())
@@ -90,7 +90,7 @@ public class AlumniServiceImpl implements AlumniService {
     }
 
     @Override
-    public UpdateResponseDto updateAlumniDetails(AlumniUpdateRequestDto alumniUpdateRequestDto){
+    public UpdateResponseDTO updateAlumniDetails(AlumniUpdateRequestDTO alumniUpdateRequestDto){
         Optional<Alumni> alumniOptional = alumniRepository.findByRegistrationId(alumniUpdateRequestDto.getRegistrationId());
         Alumni alumni =alumniOptional.orElseThrow(()-> new ResourceNotFoundException("No record found"));
 
@@ -101,20 +101,20 @@ public class AlumniServiceImpl implements AlumniService {
         alumniRepository.save(alumni);
 
 
-        return UpdateResponseDto.builder().
+        return UpdateResponseDTO.builder().
                 registrationId(alumni.getRegistrationId())
                 .personalMail(alumni.getPersonalMail())
                 .mobileNumber(alumni.getMobileNumber())
                 .status(alumni.getStatus()).build();
     }
     @Override
-    public FullAlumniDetailDto fetchFullDetail(String registrationId) {
-        AlumniResponseDto alumni = GetAlumniByRegistrationId(registrationId);
-        EmploymentDetailDto employment = employmentDetailService.getEmploymentDetail(registrationId);
-        List<ScorecardResponseDto> scorecards = scorecardService.getAllScorecard(registrationId);
-        List<UniResponseDto> universities = universityService.getUniversitiesByRegistrationId(registrationId);
+    public FullAlumniDetailDTO fetchFullDetail(String registrationId) {
+        AlumniResponseDTO alumni = GetAlumniByRegistrationId(registrationId);
+        EmploymentDetailDTO employment = employmentDetailService.getEmploymentDetail(registrationId);
+        List<ScorecardResponseDTO> scorecards = scorecardService.getAllScorecard(registrationId);
+        List<UniversityResponseDTO> universities = universityService.getUniversitiesByRegistrationId(registrationId);
 
-        return FullAlumniDetailDto.builder()
+        return FullAlumniDetailDTO.builder()
                 .alumni(alumni)
                 .employment(employment)
                 .scorecards(scorecards)

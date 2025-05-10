@@ -12,7 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ScorecardDto {
+public class ScorecardDTO {
     @NotBlank(message = "Registration id is required")
     private String registrationId;
     @NotBlank(message = "Title is required")

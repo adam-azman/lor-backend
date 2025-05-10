@@ -1,8 +1,8 @@
 package edu.manipal.cse.alumni.service;
 
-import edu.manipal.cse.alumni.dto.EmploymentDetailDto;
+import edu.manipal.cse.alumni.dto.EmploymentDetailDTO;
 
 public interface EmploymentDetailService {
-EmploymentDetailDto getEmploymentDetail(String id);
-EmploymentDetailDto updateEmploymentDetail(EmploymentDetailDto dto);
+EmploymentDetailDTO getEmploymentDetail(String id);
+EmploymentDetailDTO updateEmploymentDetail(EmploymentDetailDTO dto);
 }
