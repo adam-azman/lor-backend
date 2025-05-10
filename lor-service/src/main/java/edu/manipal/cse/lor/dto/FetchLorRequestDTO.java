@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class FetchLorRequestDto {
+public class FetchLorRequestDTO {
     @NotBlank(message = "registrationId is required and must be in valid format")
     private String registrationId;
 }

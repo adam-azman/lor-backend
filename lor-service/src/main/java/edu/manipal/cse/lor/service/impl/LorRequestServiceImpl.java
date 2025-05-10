@@ -5,8 +5,6 @@ import edu.manipal.cse.lor.entity.LorRequest;
 import edu.manipal.cse.lor.repository.LorRequestRepository;
 import edu.manipal.cse.lor.service.LorRequestService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -21,7 +19,7 @@ public class LorRequestServiceImpl implements LorRequestService {
 
     public final LorRequestRepository lorRequestRepository;
     @Override
-    public LorResponseDto submitLorRequest(LorRequestDto requestDto){
+    public LorResponseDTO submitLorRequest(LorRequestDTO requestDto){
 
         String id=getNextRequestId(requestDto.getRegistrationId());
         LorRequest lorRequest = LorRequest.builder()
@@ -32,7 +30,7 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .requestDate(LocalDate.now())
                 .status("Assigned").build();
         lorRequestRepository.save(lorRequest);
-        return LorResponseDto.builder()
+        return LorResponseDTO.builder()
                 .requestId(lorRequest.getRequestId())
                 .registrationId(lorRequest.getRegistrationId())
                 .status(lorRequest.getStatus())
@@ -42,11 +40,11 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .build();
     }
     @Override
-    public List<LorResponseDto> fetchLorRequest(String id) {
+    public List<LorResponseDTO> fetchLorRequest(String id) {
         List<LorRequest> lorRequests = lorRequestRepository.findByRegistrationId(id);
 
         return lorRequests.stream()
-                .map(lor -> LorResponseDto.builder()
+                .map(lor -> LorResponseDTO.builder()
                         .requestId(lor.getRequestId())
                         .registrationId(lor.getRegistrationId())
                         .status(lor.getStatus())
@@ -57,31 +55,10 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .collect(Collectors.toList());
     }
 
-//    @Override
-//    public FetchLorResponseDto fetchLorRequest(FetchLorRequestDto requestDto,int page,int size){
-//        Optional<LorRequest> lorRequestsPage=lorRequestRepository.findByRegistrationId(requestDto.getRegistrationId()/*, PageRequest.of(page,size)*/);
-//
-//        List<LorResponseDto> lorRequests=lorRequestsPage.getContent().stream()
-//                .map(lor->LorResponseDto.builder()
-//                        .requestId(lor.getRequestId())
-//                        .registrationId(lor.getRegistrationId())
-//                        .status(lor.getStatus())
-//                        .facultyId(lor.getFacultyId())
-//                        .requestDate(lor.getRequestDate())
-//                        .build()).collect(Collectors.toList());
-//        PaginationDto paginationDto= PaginationDto.builder()
-//                .total(lorRequestsPage.getTotalElements())
-//                .per_page(size)
-//                .current_page(page+1)
-//                .total(lorRequestsPage.getTotalPages()).build();
-//
-//        return FetchLorResponseDto.builder()
-//                .data(lorRequests)
-//                .pagination(paginationDto).build();
-//    }
+
 
     @Override
-    public LorResponseDto deleteLorRequest(String id) {
+    public LorResponseDTO deleteLorRequest(String id) {
         Optional<LorRequest> lorRequestOptional= lorRequestRepository.findById(id);
         if(lorRequestOptional.isEmpty()){
             return null;
@@ -89,7 +66,7 @@ public class LorRequestServiceImpl implements LorRequestService {
         LorRequest lorRequest=lorRequestOptional.get();
         lorRequestRepository.deleteById(id);
 
-        return LorResponseDto.builder()
+        return LorResponseDTO.builder()
                 .requestId(lorRequest.getRequestId())
                 .registrationId(lorRequest.getRegistrationId())
                 .status(lorRequest.getStatus())
@@ -98,30 +75,11 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .build();
     }
 
+
     @Override
-    public LorResponseDto updateRequestStatus(String requestID, String status) {
-        Optional<LorRequest> optionalLor=lorRequestRepository.findById(requestID);
-        if(optionalLor.isEmpty()){
-            return null;
-        }
-        LorRequest lorRequest=optionalLor.get();
-        if (!status.equalsIgnoreCase("Accepted") && !status.equalsIgnoreCase("Rejected")) {
-            throw new IllegalArgumentException("Status must be either 'Accepted' or 'Rejected'");
-        }
-        lorRequest.setStatus(status);
-        lorRequestRepository.save(lorRequest);
-        return LorResponseDto.builder()
-                .requestId(lorRequest.getRequestId())
-                .registrationId(lorRequest.getRegistrationId())
-                .status(lorRequest.getStatus())
-                .facultyId(lorRequest.getFacultyId())
-                .requestDate(lorRequest.getRequestDate())
-                .build();
-    }
-    @Override
-    public List<LorResponseDto> getRequestsByFaculty(String facultyId) {
+    public List<LorResponseDTO> getRequestsByFaculty(String facultyId) {
         List<LorRequest> requests = lorRequestRepository.findByFacultyId(facultyId);
-        return requests.stream().map(lor -> LorResponseDto.builder()
+        return requests.stream().map(lor -> LorResponseDTO.builder()
                 .requestId(lor.getRequestId())
                 .registrationId(lor.getRegistrationId())
                 .status(lor.getStatus())
@@ -133,9 +91,9 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .build()).collect(Collectors.toList());
     }
     @Override
-    public List<LorResponseDto> getAllRequests() {
+    public List<LorResponseDTO> getAllRequests() {
         List<LorRequest> requests = lorRequestRepository.findAll();
-        return requests.stream().map(lor -> LorResponseDto.builder()
+        return requests.stream().map(lor -> LorResponseDTO.builder()
                 .requestId(lor.getRequestId())
                 .registrationId(lor.getRegistrationId())
                 .status(lor.getStatus())
@@ -147,13 +105,13 @@ public class LorRequestServiceImpl implements LorRequestService {
                 .build()).collect(Collectors.toList());
     }
     @Override
-    public LorResponseDto fetchLorRequestByRequestId(String id) {
+    public LorResponseDTO fetchLorRequestByRequestId(String id) {
         LorRequest lor = lorRequestRepository.findByRequestId(id);
         if (lor == null) {
             return null;
         }
 
-        return LorResponseDto.builder()
+        return LorResponseDTO.builder()
                         .requestId(lor.getRequestId())
                         .registrationId(lor.getRegistrationId())
                         .status(lor.getStatus())
@@ -166,7 +124,7 @@ public class LorRequestServiceImpl implements LorRequestService {
     }
 
     @Override
-    public LorResponseDto acceptLor(AcceptLorDto dto) {
+    public LorResponseDTO acceptLor(AcceptLorDTO dto) {
         Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
         if (optional.isEmpty()) return null;
 
@@ -175,7 +133,7 @@ public class LorRequestServiceImpl implements LorRequestService {
         lor.setStatus("Accepted");
         lorRequestRepository.save(lor);
 
-        return LorResponseDto.builder()
+        return LorResponseDTO.builder()
                 .requestId(lor.getRequestId())
                 .registrationId(lor.getRegistrationId())
                 .facultyId(lor.getFacultyId())
@@ -187,7 +145,7 @@ public class LorRequestServiceImpl implements LorRequestService {
     }
 
     @Override
-    public LorResponseDto rejectLor(RejectLorDto dto) {
+    public LorResponseDTO rejectLor(RejectLorDTO dto) {
         Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
         if (optional.isEmpty()) return null;
 
@@ -196,7 +154,7 @@ public class LorRequestServiceImpl implements LorRequestService {
         lor.setStatus("Rejected");
         lorRequestRepository.save(lor);
 
-        return LorResponseDto.builder()
+        return LorResponseDTO.builder()
                 .requestId(lor.getRequestId())
                 .registrationId(lor.getRegistrationId())
                 .facultyId(lor.getFacultyId())

@@ -1,7 +1,7 @@
 package edu.manipal.cse.lor.exception;
 
 
-import edu.manipal.cse.lor.dto.ErrorResponseDto;
+import edu.manipal.cse.lor.dto.ErrorResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -15,8 +15,8 @@ public class GlobalExceptionHandler {
 
     // 400 - Invalid Request Data
     @ExceptionHandler(InvalidRequestException.class)
-    public ResponseEntity<ErrorResponseDto> handleInvalidRequest(InvalidRequestException ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleInvalidRequest(InvalidRequestException ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.BAD_REQUEST.value(),
                 "Invalid request data",
                 ex.getMessage()
@@ -26,13 +26,13 @@ public class GlobalExceptionHandler {
 
     // 400 - Validation Errors
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponseDto> handleValidationException(MethodArgumentNotValidException ex) {
+    public ResponseEntity<ErrorResponseDTO> handleValidationException(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 errors.put(error.getField(), error.getDefaultMessage())
         );
 
-        ErrorResponseDto response = new ErrorResponseDto(
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.BAD_REQUEST.value(),
                 "Invalid request data",
                 errors
@@ -42,8 +42,8 @@ public class GlobalExceptionHandler {
 
     // 401 - Unauthorized
     @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ErrorResponseDto> handleUnauthorized(UnauthorizedException ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleUnauthorized(UnauthorizedException ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.UNAUTHORIZED.value(),
                 "Unauthorized. Please log in.",
                 null
@@ -53,8 +53,8 @@ public class GlobalExceptionHandler {
 
     // 403 - Forbidden
     @ExceptionHandler(ForbiddenException.class)
-    public ResponseEntity<ErrorResponseDto> handleForbidden(ForbiddenException ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleForbidden(ForbiddenException ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.FORBIDDEN.value(),
                 "Forbidden: User lacks necessary permissions",
                 null
@@ -64,8 +64,8 @@ public class GlobalExceptionHandler {
 
     // 404 - No Records Found
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponseDto> handleNotFound(ResourceNotFoundException ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleNotFound(ResourceNotFoundException ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.NOT_FOUND.value(),
                 "No records found",
                 ex.getMessage()
@@ -77,8 +77,8 @@ public class GlobalExceptionHandler {
 
     // 500 - Internal Server Error
     @ExceptionHandler(InternalServerErrorException.class)
-    public ResponseEntity<ErrorResponseDto> handleInternalServerError(InternalServerErrorException ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleInternalServerError(InternalServerErrorException ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Internal Server Error",
                 ex.getMessage()
@@ -86,8 +86,8 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponseDto> handleGeneralException(Exception ex) {
-        ErrorResponseDto response = new ErrorResponseDto(
+    public ResponseEntity<ErrorResponseDTO> handleGeneralException(Exception ex) {
+        ErrorResponseDTO response = new ErrorResponseDTO(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Something went wrong. Please try again later.",
                 ex.getMessage()

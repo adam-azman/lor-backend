@@ -1,18 +1,15 @@
 package edu.manipal.cse.lor.controller;
 
 import edu.manipal.cse.lor.dto.*;
-import edu.manipal.cse.lor.exception.InternalServerErrorException;
 import edu.manipal.cse.lor.service.LorRequestService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.Mapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -37,9 +34,9 @@ public class LorRequestController {
     @ApiResponse(responseCode = "200", description = "Added LoR request successfully")
 })
 @PostMapping("submit")
-public ResponseEntity<?> submitRequest(@Valid @RequestBody LorRequestDto lorRequestDto){
-            LorResponseDto responseDto = lorRequestService.submitLorRequest(lorRequestDto);
-            return ResponseEntity.ok(new ApiResponseDto(200,"Added LoR request successfully",responseDto));
+public ResponseEntity<?> submitRequest(@Valid @RequestBody LorRequestDTO lorRequestDto){
+            LorResponseDTO responseDto = lorRequestService.submitLorRequest(lorRequestDto);
+            return ResponseEntity.ok(new ApiResponseDTO(200,"Added LoR request successfully",responseDto));
 
     }
 
@@ -50,9 +47,9 @@ public ResponseEntity<?> submitRequest(@Valid @RequestBody LorRequestDto lorRequ
 @GetMapping("fetch/{registrationId}")
 public ResponseEntity<?> fetchLorRequests(@PathVariable String registrationId){
 //            FetchLorResponseDto fetchResponse=lorRequestService.fetchLorRequest(requestDto,1,100);
-        List<LorResponseDto> lorList = lorRequestService.fetchLorRequest(registrationId);
+        List<LorResponseDTO> lorList = lorRequestService.fetchLorRequest(registrationId);
 
-        return ResponseEntity.ok(new ApiResponseDto(200, "Fetched LoR requests list successfully", lorList));
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched LoR requests list successfully", lorList));
 
     }
     @Operation(summary = "Delete LoR request", description = "Deletes a LoR request by its ID.")
@@ -62,36 +59,15 @@ public ResponseEntity<?> fetchLorRequests(@PathVariable String registrationId){
 })
 @DeleteMapping("delete/{id}")
 public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
-        LorResponseDto responseDto=lorRequestService.deleteLorRequest(id);
+        LorResponseDTO responseDto=lorRequestService.deleteLorRequest(id);
         if (responseDto==null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ErrorResponseDto(404, "LoR request not found", null));
+                    .body(new ErrorResponseDTO(404, "LoR request not found", null));
 
         }
-        return ResponseEntity.ok(new ApiResponseDto(200, "Deleted LoR request successfully", responseDto));
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Deleted LoR request successfully", responseDto));
     }
 
-
-//    @Operation(summary = "Update LoR request status", description = "Updates the status of a LoR request (Accepted/Rejected). Only accessible by faculty.")
-//@ApiResponses(value = {
-//    @ApiResponse(responseCode = "200", description = "Updated LoR request status successfully"),
-//    @ApiResponse(responseCode = "400", description = "Invalid status value"),
-//    @ApiResponse(responseCode = "404", description = "LoR request not found")
-//})
-//@PutMapping("update-status")
-//    public ResponseEntity<?> updateLorStatus(@Valid @RequestBody LorStatusUpdateDto statusDto) {
-//        try {
-//            LorResponseDto updated = lorRequestService.updateRequestStatus(statusDto.getRequestId(), statusDto.getStatus());
-//            if (updated == null) {
-//                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-//                        .body(new ErrorResponseDto(404, "LoR request not found", null));
-//            }
-//            return ResponseEntity.ok(new ApiResponseDto(200, "Updated LoR request status successfully", updated));
-//        } catch (IllegalArgumentException ex) {
-//            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-//                    .body(new ErrorResponseDto(400, ex.getMessage(), null));
-//        }
-//    }
 
 
     @Operation(summary = "Get LoR requests by faculty", description = "Fetches all LoR requests assigned to a specific faculty.")
@@ -100,8 +76,8 @@ public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
     })
     @GetMapping("faculty-requests/{facultyId}")
     public ResponseEntity<?> getRequestsByFaculty(@PathVariable String facultyId) {
-        List<LorResponseDto> response = lorRequestService.getRequestsByFaculty(facultyId);
-        return ResponseEntity.ok(new ApiResponseDto(200, "Fetched requests successfully", response));
+        List<LorResponseDTO> response = lorRequestService.getRequestsByFaculty(facultyId);
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched requests successfully", response));
     }
     @Operation(summary = "Get all LoR requests", description = "Fetches all LoR requests (Admin use).")
     @ApiResponses(value = {
@@ -109,33 +85,33 @@ public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
     })
     @GetMapping("admin/all")
     public ResponseEntity<?> getAllRequests() {
-        List<LorResponseDto> response = lorRequestService.getAllRequests();
-        return ResponseEntity.ok(new ApiResponseDto(200, "Fetched all requests successfully", response));
+        List<LorResponseDTO> response = lorRequestService.getAllRequests();
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched all requests successfully", response));
     }
     @GetMapping("fetch-request/{requestId}")
     public ResponseEntity<?> fetchLorRequestsByRequestId(@PathVariable String requestId){
 //            FetchLorResponseDto fetchResponse=lorRequestService.fetchLorRequest(requestDto,1,100);
-        LorResponseDto lorList = lorRequestService.fetchLorRequestByRequestId(requestId);
+        LorResponseDTO lorList = lorRequestService.fetchLorRequestByRequestId(requestId);
 
-        return ResponseEntity.ok(new ApiResponseDto(200, "Fetched LoR requests list successfully", lorList));
+        return ResponseEntity.ok(new ApiResponseDTO(200, "Fetched LoR requests list successfully", lorList));
 
     }
     @PutMapping("/accept")
-    public ResponseEntity<?> acceptLor(@RequestBody AcceptLorDto dto) {
-        LorResponseDto response = lorRequestService.acceptLor(dto);
+    public ResponseEntity<?> acceptLor(@RequestBody AcceptLorDTO dto) {
+        LorResponseDTO response = lorRequestService.acceptLor(dto);
         if (response == null) {
             return ResponseEntity.status(404).body("Request ID not found");
         }
-        return ResponseEntity.ok(new ApiResponseDto(200, "LoR accepted successfully", response));
+        return ResponseEntity.ok(new ApiResponseDTO(200, "LoR accepted successfully", response));
     }
 
     @PutMapping("/reject")
-    public ResponseEntity<?> rejectLor(@RequestBody RejectLorDto dto) {
-        LorResponseDto response = lorRequestService.rejectLor(dto);
+    public ResponseEntity<?> rejectLor(@RequestBody RejectLorDTO dto) {
+        LorResponseDTO response = lorRequestService.rejectLor(dto);
         if (response == null) {
             return ResponseEntity.status(404).body("Request ID not found");
         }
-        return ResponseEntity.ok(new ApiResponseDto(200, "LoR rejected", response));
+        return ResponseEntity.ok(new ApiResponseDTO(200, "LoR rejected", response));
     }
 
 

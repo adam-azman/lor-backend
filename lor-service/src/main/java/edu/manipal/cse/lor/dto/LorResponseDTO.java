@@ -1,7 +1,6 @@
 package edu.manipal.cse.lor.dto;
 
 
-import jakarta.persistence.Column;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -10,7 +9,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class LorResponseDto {
+public class LorResponseDTO {
     private String requestId;
     private String registrationId;
     private LocalDate requestDate;

@@ -1,5 +1,4 @@
 package edu.manipal.cse.lor.dto;
-import jakarta.validation.constraints.Null;
 import lombok.*;
 
 import java.time.Instant;
@@ -8,7 +7,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ApiResponseDto {
+public class ApiResponseDTO {
     private boolean success;
     private int status;
     private String message;
@@ -16,7 +15,7 @@ public class ApiResponseDto {
     private Object error;
     private Instant timstamp;
 
-    public ApiResponseDto(int status,String message,Object data){
+    public ApiResponseDTO(int status, String message, Object data){
         this.success=true;
         this.status=status;
         this.message=message;

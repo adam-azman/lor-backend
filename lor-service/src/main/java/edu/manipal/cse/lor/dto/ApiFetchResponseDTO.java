@@ -4,22 +4,21 @@ import lombok.*;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ApiFetchResponseDto {
+public class ApiFetchResponseDTO {
     private boolean success;
     private int status;
     private String message;
-    private List<LorResponseDto> data;
-    private PaginationDto pagination;
+    private List<LorResponseDTO> data;
+    private PaginationDTO pagination;
     private Object errors;
     private Instant timestamp;
 
-    public ApiFetchResponseDto(int status,String message,List<LorResponseDto> data,PaginationDto pagination){
+    public ApiFetchResponseDTO(int status, String message, List<LorResponseDTO> data, PaginationDTO pagination){
         this.success=true;
         this.status=status;
         this.message=message;
