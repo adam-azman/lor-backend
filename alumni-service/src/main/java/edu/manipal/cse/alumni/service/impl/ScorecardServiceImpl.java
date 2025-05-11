@@ -14,6 +14,7 @@ import org.apache.commons.io.FilenameUtils;
 import java.io.File;
 import edu.manipal.cse.alumni.exception.FileStorageException;
 
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,33 +35,33 @@ public class ScorecardServiceImpl implements ScorecardService {
     @Override
     public ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) {
         String datePath = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-        String uploadDir=basePath+ File.separator+datePath;
-        try{
-        Files.createDirectories(Path.of(uploadDir));}
-        catch (IOException e){
+        Path uploadDir = Path.of(basePath, datePath);
+        try {
+            Files.createDirectories(uploadDir);
+        } catch (IOException e) {
             throw new FileStorageException("Failed to create upload directory: " + uploadDir, e);
         }
-        File uploadDirFile=new File(uploadDir);
-        if(!uploadDirFile.canWrite()){
+        File uploadDirFile = uploadDir.toFile();
+        if (!uploadDirFile.canWrite()) {
             throw new FileStorageException("No Write permission for directory " + uploadDir);
         }
-        String Id= scorecardDto.getRegistrationId();
-        int count=scorecardRepository.countByRegistrationId(Id);
-        String title= scorecardDto.getTitle();
+        String Id = scorecardDto.getRegistrationId();
+        int count = scorecardRepository.countByRegistrationId(Id);
+        String title = scorecardDto.getTitle();
 //        title=title.replaceAll("[^a-zA-Z0-9.-]", "_");
-        MultipartFile file= scorecardDto.getFile();
-        String fileName=String.format("%s-%04d%s", Id, ++count, getFileExtension(file));
-        String filePath =uploadDir+File.separator +fileName;
+        MultipartFile file = scorecardDto.getFile();
+        String fileName = String.format("%s-%04d%s", Id, ++count, getFileExtension(file));
+        Path targetLocation = uploadDir.resolve(fileName);
 
-        try{
-        file.transferTo(new File(filePath));}
-        catch (IOException e){
-            throw new FileStorageException("Failed to save uploaded file: " + filePath, e);
+        try {
+            file.transferTo(targetLocation.toFile());
+        } catch (IOException e) {
+            throw new FileStorageException("Failed to save uploaded file: " + targetLocation, e);
         }
-        Scorecard scorecard=Scorecard.builder()
+        Scorecard scorecard = Scorecard.builder()
                 .title(title)
                 .scorecardType(scorecardDto.getScorecardType())
-                .filePath(filePath)
+                .filePath(targetLocation.toString())
                 .registrationId(Id)
                 .requestDate(LocalDate.now())
                 .build();
