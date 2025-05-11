@@ -92,13 +92,13 @@ public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
 
     }
     @PutMapping("/accept")
-    public ResponseEntity<?> acceptLor(@RequestBody AcceptLorDTO dto) {
+    public ResponseEntity<?> acceptLor(@Valid @RequestBody AcceptLorDTO dto) {
         LorResponseDTO response = lorRequestService.acceptLor(dto);
         return ResponseEntity.ok(new ApiResponseDTO(200, "LoR accepted successfully", response));
     }
 
     @PutMapping("/reject")
-    public ResponseEntity<?> rejectLor(@RequestBody RejectLorDTO dto) {
+    public ResponseEntity<?> rejectLor(@Valid @RequestBody RejectLorDTO dto) {
         LorResponseDTO response = lorRequestService.rejectLor(dto);
         return ResponseEntity.ok(new ApiResponseDTO(200, "LoR rejected", response));
     }

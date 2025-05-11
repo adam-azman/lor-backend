@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name="UNIVERSITY")
+@Table(name="ALUMNI_UNIVERSITY")
 public class University {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

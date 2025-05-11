@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name="SCORECARD")
+@Table(name="ALUMNI_SCORECARD")
 @Builder
 
 

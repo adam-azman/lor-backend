@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name="EMPLOYMENT_DETAIL")
+@Table(name="ALUMNI_EMPLOYMENT")
 @Builder
 
 public class EmploymentDetail {
