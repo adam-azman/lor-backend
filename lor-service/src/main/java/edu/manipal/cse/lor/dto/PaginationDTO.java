@@ -6,7 +6,7 @@ import lombok.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PaginationDto {
+public class PaginationDTO {
     private long total;
     private int per_page;
     private int current_page;

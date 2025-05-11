@@ -99,6 +99,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 
+
     // 500 - Internal Server Error
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> handleGeneralException(Exception ex) {
@@ -110,6 +111,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    // 400 - Bind/Form-data Validation Errors
     @ExceptionHandler(BindException.class)
     public ResponseEntity<ErrorResponseDTO> handleBindException(BindException ex) {
         Map<String, String> errors = new HashMap<>();

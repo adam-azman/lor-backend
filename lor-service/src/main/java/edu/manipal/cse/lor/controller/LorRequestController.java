@@ -60,11 +60,6 @@ public ResponseEntity<?> fetchLorRequests(@PathVariable String registrationId){
 @DeleteMapping("delete/{id}")
 public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
         LorResponseDTO responseDto=lorRequestService.deleteLorRequest(id);
-        if (responseDto==null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ErrorResponseDTO(404, "LoR request not found", null));
-
-        }
         return ResponseEntity.ok(new ApiResponseDTO(200, "Deleted LoR request successfully", responseDto));
     }
 
@@ -99,18 +94,12 @@ public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
     @PutMapping("/accept")
     public ResponseEntity<?> acceptLor(@RequestBody AcceptLorDTO dto) {
         LorResponseDTO response = lorRequestService.acceptLor(dto);
-        if (response == null) {
-            return ResponseEntity.status(404).body("Request ID not found");
-        }
         return ResponseEntity.ok(new ApiResponseDTO(200, "LoR accepted successfully", response));
     }
 
     @PutMapping("/reject")
     public ResponseEntity<?> rejectLor(@RequestBody RejectLorDTO dto) {
         LorResponseDTO response = lorRequestService.rejectLor(dto);
-        if (response == null) {
-            return ResponseEntity.status(404).body("Request ID not found");
-        }
         return ResponseEntity.ok(new ApiResponseDTO(200, "LoR rejected", response));
     }
 

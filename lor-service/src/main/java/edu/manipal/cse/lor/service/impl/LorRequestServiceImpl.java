@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import edu.manipal.cse.lor.exception.ResourceNotFoundException;
 
 
 @Service
@@ -59,11 +60,11 @@ public class LorRequestServiceImpl implements LorRequestService {
 
     @Override
     public LorResponseDTO deleteLorRequest(String id) {
-        Optional<LorRequest> lorRequestOptional= lorRequestRepository.findById(id);
-        if(lorRequestOptional.isEmpty()){
-            return null;
+        Optional<LorRequest> lorRequestOptional = lorRequestRepository.findById(id);
+        if (lorRequestOptional.isEmpty()) {
+            throw new ResourceNotFoundException("LoR request not found with id: " + id);
         }
-        LorRequest lorRequest=lorRequestOptional.get();
+        LorRequest lorRequest = lorRequestOptional.get();
         lorRequestRepository.deleteById(id);
 
         return LorResponseDTO.builder()
@@ -108,7 +109,7 @@ public class LorRequestServiceImpl implements LorRequestService {
     public LorResponseDTO fetchLorRequestByRequestId(String id) {
         LorRequest lor = lorRequestRepository.findByRequestId(id);
         if (lor == null) {
-            return null;
+            throw new ResourceNotFoundException("LoR request not found with id: " + id);
         }
 
         return LorResponseDTO.builder()
@@ -126,7 +127,9 @@ public class LorRequestServiceImpl implements LorRequestService {
     @Override
     public LorResponseDTO acceptLor(AcceptLorDTO dto) {
         Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
-        if (optional.isEmpty()) return null;
+        if (optional.isEmpty()) {
+            throw new ResourceNotFoundException("LoR request not found with id: " + dto.getRequestId());
+        }
 
         LorRequest lor = optional.get();
         lor.setFinalLor(dto.getFinalLor());
@@ -147,7 +150,9 @@ public class LorRequestServiceImpl implements LorRequestService {
     @Override
     public LorResponseDTO rejectLor(RejectLorDTO dto) {
         Optional<LorRequest> optional = lorRequestRepository.findById(dto.getRequestId());
-        if (optional.isEmpty()) return null;
+        if (optional.isEmpty()) {
+            throw new ResourceNotFoundException("LoR request not found with id: " + dto.getRequestId());
+        }
 
         LorRequest lor = optional.get();
         lor.setRejectionRemarks(dto.getRejectionRemarks());
