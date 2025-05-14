@@ -29,6 +29,7 @@ services:
     volumes:
       - ./scorecards:/scorecards
 
+
   lor-service:
     build: ./lor-service
     container_name: lor_service
@@ -39,9 +40,23 @@ services:
     ports:
       - "8083:8081"
     depends_on:
+      - alumni-service
       - postgres
     restart: always
 
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth_service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lor_db
+      SPRING_DATASOURCE_USERNAME: lor_user
+      SPRING_DATASOURCE_PASSWORD: lor_pass
+    ports:
+      - "8085:8084"
+    depends_on:
+      - postgres
+    restart: always
 
 
 volumes:

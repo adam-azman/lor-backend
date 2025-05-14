@@ -61,6 +61,7 @@ public ResponseEntity<?> fetchLorRequests(@PathVariable String registrationId){
 public ResponseEntity<?> deleteLorRequest(@PathVariable String id){
         LorResponseDTO responseDto=lorRequestService.deleteLorRequest(id);
         return ResponseEntity.ok(new ApiResponseDTO(200, "Deleted LoR request successfully", responseDto));
+//        return ResponseEntity.noContent().build();
     }
 
 

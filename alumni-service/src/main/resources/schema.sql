@@ -31,8 +31,10 @@ CREATE TABLE IF NOT EXISTS alumni_schema.alumni_employment (
 CREATE TABLE IF NOT EXISTS alumni_schema.alumni_scorecard (
     id SERIAL PRIMARY KEY,
     registration_id VARCHAR(20) NOT NULL,
+    scorecard_type VARCHAR(100),
     title VARCHAR(100),
     file_path VARCHAR(300),
+    request_date DATE,
     CONSTRAINT fk_scorecard_alumni FOREIGN KEY (registration_id)
         REFERENCES alumni_schema.alumni(registration_id)
         ON DELETE CASCADE
@@ -44,6 +46,7 @@ CREATE TABLE IF NOT EXISTS alumni_schema.alumni_university (
     registration_id VARCHAR(20) NOT NULL,
     university_id VARCHAR(50),
     program_name VARCHAR(500),
+    request_date DATE,
     CONSTRAINT fk_university_alumni FOREIGN KEY (registration_id)
         REFERENCES alumni_schema.alumni(registration_id)
         ON DELETE CASCADE

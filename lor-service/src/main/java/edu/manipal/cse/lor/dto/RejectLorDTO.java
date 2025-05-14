@@ -9,5 +9,6 @@ import lombok.*;
 public class RejectLorDTO {
     @NotBlank(message = "registrationId is required and must be in valid format")
     private String requestId;
+    @NotBlank(message="Rejection remarks is required")
     private String rejectionRemarks;
 }

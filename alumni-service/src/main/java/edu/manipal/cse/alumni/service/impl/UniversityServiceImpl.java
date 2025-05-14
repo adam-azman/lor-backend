@@ -3,6 +3,7 @@ package edu.manipal.cse.alumni.service.impl;
 import edu.manipal.cse.alumni.dto.UniversityRequestDTO;
 import edu.manipal.cse.alumni.dto.UniversityResponseDTO;
 import edu.manipal.cse.alumni.entity.University;
+import edu.manipal.cse.alumni.exception.ResourceNotFoundException;
 import edu.manipal.cse.alumni.repository.UniversityRepository;
 import edu.manipal.cse.alumni.service.UniversityService;
 import lombok.RequiredArgsConstructor;
@@ -48,7 +49,7 @@ public class UniversityServiceImpl implements UniversityService {
     @Override
     public UniversityResponseDTO deleteUniversity(Long id) {
         University university=universityRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("University Not found with the given Id"));
+                .orElseThrow(()-> new ResourceNotFoundException("University Not found with the given Id"));
         universityRepository.delete(university);
         return UniversityResponseDTO.builder()
                 .id(university.getId())

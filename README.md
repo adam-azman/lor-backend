@@ -7,6 +7,7 @@ A microservices-based system for managing alumni data and generating Letters of 
 ## Project Structure
 
 - **postgres:** PostgreSQL database (port 5432)
+- **auth-service:** Handles authentication, JWT token management, and user roles (Java Spring Boot, port 8085)
 - **alumni-service:** Handles alumni and university data (Java Spring Boot, port 8082)
 - **lor-service:** Handles LoR requests and document uploads (Java Spring Boot, port 8083)
 
@@ -31,10 +32,11 @@ A microservices-based system for managing alumni data and generating Letters of 
    ```sh
    docker-compose up --build
    ```
-    - This will build both Java services and start the PostgreSQL database.
+    - This will build all Java services (auth-service, alumni-service, lor-service) and start the PostgreSQL database.
     - Note: The initial build may take a few minutes.
 
 3. **Access the APIs:**
+    - Auth Service: [http://localhost:8085/swagger-ui.html](http://localhost:8085/swagger-ui.html)
     - Alumni Service: [http://localhost:8082/swagger-ui.html](http://localhost:8082/swagger-ui.html)
     - LoR Service: [http://localhost:8083/swagger-ui.html](http://localhost:8083/swagger-ui.html)
     - Database: `localhost:5432`
@@ -52,6 +54,8 @@ A microservices-based system for managing alumni data and generating Letters of 
    docker-compose up --build -d alumni-service
    # or
    docker-compose up --build -d lor-service
+   # or
+   docker-compose up --build -d auth-service
    ```
 - Or, to rebuild everything:
    ```sh

@@ -2,6 +2,7 @@ package edu.manipal.cse.alumni.service.impl;
 
 import edu.manipal.cse.alumni.dto.EmploymentDetailDTO;
 import edu.manipal.cse.alumni.entity.EmploymentDetail;
+import edu.manipal.cse.alumni.exception.ResourceNotFoundException;
 import edu.manipal.cse.alumni.repository.EmploymentDetailsRepository;
 import edu.manipal.cse.alumni.service.EmploymentDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,7 @@ public class EmploymentDetailServiceImpl implements EmploymentDetailService {
     public EmploymentDetailDTO getEmploymentDetail(String id) {
         Optional<EmploymentDetail> employmentDetailOptional=employmentDetailsRepository.findByRegistrationId(id);
         if (employmentDetailOptional.isEmpty()){
-            return null;
+            throw new ResourceNotFoundException("Employement detail not fould");
         }
         EmploymentDetail employmentDetail=employmentDetailOptional.get();
         return EmploymentDetailDTO.builder()

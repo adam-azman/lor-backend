@@ -3,12 +3,14 @@ package edu.manipal.cse.alumni.service.impl;
 import edu.manipal.cse.alumni.dto.ScorecardDTO;
 import edu.manipal.cse.alumni.dto.ScorecardResponseDTO;
 import edu.manipal.cse.alumni.entity.Scorecard;
+import edu.manipal.cse.alumni.exception.FileExtensionException;
 import edu.manipal.cse.alumni.exception.ResourceNotFoundException;
 import edu.manipal.cse.alumni.repository.ScorecardRepository;
 import edu.manipal.cse.alumni.service.ScorecardService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 import org.apache.commons.io.FilenameUtils;
 import java.io.File;
@@ -22,6 +24,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,6 +35,8 @@ public class ScorecardServiceImpl implements ScorecardService {
     @Value("${file.upload.base-path}")
     private String basePath;
 
+    private static final Set<String> ALLOWED_EXTENSIONS = Set.of("pdf", "jpeg", "png", "jpg");
+    private static final long MAX_FILE_SIZE = 5000 * 1024;
     @Override
     public ScorecardResponseDTO uploadScorecard(ScorecardDTO scorecardDto) {
         String datePath = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
@@ -50,6 +55,20 @@ public class ScorecardServiceImpl implements ScorecardService {
         String title = scorecardDto.getTitle();
 //        title=title.replaceAll("[^a-zA-Z0-9.-]", "_");
         MultipartFile file = scorecardDto.getFile();
+
+        String filename = file.getOriginalFilename();
+        String extension = "";
+        if (filename != null && filename.contains(".")) {
+            extension = filename.substring(filename.lastIndexOf('.') + 1).toLowerCase();
+        }
+        if (!ALLOWED_EXTENSIONS.contains(extension)) {
+            throw new FileExtensionException("Only PDF, JPEG, PNG, JPG files are allowed.");
+        }
+
+        // 2. Validate size
+        if (file.getSize() > MAX_FILE_SIZE) {
+            throw new MaxUploadSizeExceededException(MAX_FILE_SIZE);
+        }
         String fileName = String.format("%s-%04d%s", Id, ++count, getFileExtension(file));
         Path targetLocation = uploadDir.resolve(fileName);
 

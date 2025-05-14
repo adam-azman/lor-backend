@@ -16,6 +16,6 @@ public class UniversityRequestDTO {
     @NotBlank(message = "universityId is required ")
     private String universityId;
     @NotBlank(message="programName is required")
-    @Size(min = 10, max = 500, message = "programName must be between 10 and 500 characters")
+    @Size(max = 500, message = "programName must be less than 500 characters")
     private String programName;
 }
